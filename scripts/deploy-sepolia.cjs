@@ -285,6 +285,14 @@ async function main() {
   await governor.setTimelockDelay(timelockDelay);
   console.log("Governor: Timelock delay set to", timelockDelay, "s");
 
+  // Set DIDRegistry in Governor + initialize DID voting multipliers (levels 5-10)
+  await governor.setDIDRegistry(didRegistryAddress);
+  console.log("Governor: DIDRegistry set");
+  for (let i = 5; i <= 10; i++) {
+    await governor.setDIDVotingMultiplier(i, Math.min((i + 1) * 100, 1000));
+  }
+  console.log("Governor: DID voting multipliers initialized (levels 5-10)");
+
   // Set DIDRegistry in ProtocolEngine
   await engine.setDIDRegistry(didRegistryAddress);
   console.log("ProtocolEngine: DIDRegistry set");
