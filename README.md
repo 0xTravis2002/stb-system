@@ -1,117 +1,115 @@
-# STB 超额抵押稳定币系统
+> [English](README.md) · [中文](README.zh-CN.md)
 
-一个运行在 Ethereum Sepolia 测试网的**超额抵押稳定币**协议。系统定位是：
+# STB Over-Collateralized Stablecoin System
 
-> **超额抵押 + 治理代币配额 + DID 信用分级**
+An **over-collateralized stablecoin** protocol running on the Ethereum Sepolia testnet. The system model:
 
-- **超额抵押**：存入 USDC / ETH，按 150% 抵押率铸造 STB（1 STB = 1 美元）
-- **治理代币配额**：铸造 STB 需同步质押 GOV，1 GOV = N STB 铸造额度，DID 等级带来额度乘数
-- **DID 信用分级**：链上身份等级（1-10）可降低抵押率要求、提升额度与投票权重
+> **Over-collateralization + governance token quota + DID credit tiering**
 
-前端集成 Uniswap V3 做市、自定义 SwapRouter 兑换、DAO 治理、DID 身份等完整 DeFi 功能。
+- **Over-collateralization**: deposit USDC / ETH and mint STB at a 150% collateral ratio (1 STB = $1)
+- **Governance token quota**: minting STB requires staking GOV — 1 GOV = N STB minting quota, scaled by a DID-level multiplier
+- **DID credit tiering**: on-chain identity levels (1–10) lower the collateral requirement, boost the mint quota, and increase voting power
+
+The frontend integrates Uniswap V3 market making, a custom SwapRouter, DAO governance, DID identity, and other full DeFi features.
 
 ---
 
-## 〇、项目位置（重要）
+## 0. Project location
 
-**项目根目录**就是本 `README.md` 文件所在的目录（clone 到本地任何位置都行）。下面提到的每个命令，都请在项目根目录下执行；每个文件路径，都是相对这个目录的路径。
+**The project root** is the directory containing this `README.md` (anywhere you clone it locally). All commands below should be run from the project root; all file paths are relative to it.
 
 ```
-项目根目录/
-├── contracts/          ← 智能合约源码（部署相关）
-├── scripts/            ← 部署/修复脚本（部署相关）
-├── server/             ← Node.js 后端（运行相关）
-├── client/             ← React 前端（运行相关，部署后要改这里）
-├── shared/             ← 前后端共享类型/常量
-├── test/               ← 合约测试
-├── .env                ← 环境变量（必改）
-├── hardhat.config.js   ← Hardhat 配置（网络、solidity）
-├── package.json        ← 依赖与 npm 脚本
-└── deployments-sepolia.json  ← Sepolia 部署产物（自动生成）
+project-root/
+├── contracts/          ← Solidity contracts (deployment)
+├── scripts/            ← deploy / fix scripts
+├── server/             ← Node.js backend (runtime)
+├── client/             ← React frontend (runtime)
+├── shared/             ← shared types / constants
+├── test/               ← contract tests
+├── .env                ← environment variables (required)
+├── hardhat.config.js   ← Hardhat config (networks, solc)
+├── package.json        ← dependencies & npm scripts
+└── deployments-sepolia.json  ← Sepolia deployment output (auto-generated)
 ```
 
 ---
 
-## 一、环境要求
+## 1. Requirements
 
-| 环境 | 版本要求 | 说明 |
-|------|---------|------|
-| Node.js | ≥ 20.19（推荐 22 LTS） | Vite 7 的最低要求 |
-| pnpm | ≥ 10 | 包管理器，必须用 pnpm 安装 |
-| MetaMask | 最新版 | 浏览器钱包，连接 Sepolia |
-| 测试 ETH | 若干 | 从 Sepolia 水龙头领取 |
+| Environment | Version | Notes |
+|-------------|---------|-------|
+| Node.js | ≥ 20.19 (22 LTS recommended) | Vite 7 minimum |
+| pnpm | ≥ 10 | package manager — must use pnpm |
+| MetaMask | latest | browser wallet, connect to Sepolia |
+| Test ETH | some | from a Sepolia faucet |
 
-可选：
-- **Infura / Alchemy 账户**：获取 Sepolia RPC URL（也可用公共 RPC `https://ethereum-sepolia.publicnode.com`）
-- **WalletConnect 项目 ID**：RainbowKit 钱包连接需要（从 https://cloud.walletconnect.com 免费创建）
+Optional:
+- **Infura / Alchemy account**: to get a Sepolia RPC URL (you can also use the public RPC `https://ethereum-sepolia.publicnode.com`)
+- **WalletConnect project ID**: from https://cloud.walletconnect.com
 
 ---
 
-## 二、安装依赖
+## 2. Install dependencies
 
-在**项目根目录**（`stablecoin-system/`）下执行：
+From the project root:
 
 ```bash
 pnpm install
 ```
 
-会读取根目录的 `package.json`，安装到 `node_modules/`。
+This reads the root `package.json` and installs into `node_modules/`.
 
 ---
 
-## 三、配置环境变量（.env）
+## 3. Configure environment variables (.env)
 
-在**项目根目录**创建或编辑 `.env` 文件（位于 `stablecoin-system/.env`），需要以下变量：
+Create or edit `.env` in the project root with the following variables:
 
 ```bash
-# WalletConnect 项目 ID（RainbowKit 需要，从 cloud.walletconnect.com 获取）
-VITE_WALLET_CONNECT_PROJECT_ID=你的项目ID
+# WalletConnect project ID (from cloud.walletconnect.com)
+VITE_WALLET_CONNECT_PROJECT_ID=your-project-id
 
-# Sepolia RPC（部署用 + 前端用，可相同）
-SEPOLIA_RPC_URL=https://sepolia.infura.io/v3/你的Infura项目ID
-VITE_SEPOLIA_RPC_URL=https://sepolia.infura.io/v3/你的Infura项目ID
+# Sepolia RPC (used by deploy script and frontend; may be the same)
+SEPOLIA_RPC_URL=https://sepolia.infura.io/v3/your-infura-id
+VITE_SEPOLIA_RPC_URL=https://sepolia.infura.io/v3/your-infura-id
 
-# 部署账户私钥（切勿提交到 git！）
-PRIVATE_KEY=你的部署账户私钥
-
-# 本地链（一般无需改动）
-RPC_URL=http://127.0.0.1:8545
-FAUCET_PRIVATE_KEY=0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
+# Deployer private key (NEVER commit this!)
+PRIVATE_KEY=your-deployer-private-key
 ```
 
-> 变量由根目录的 `hardhat.config.js`（部署用，读 `SEPOLIA_RPC_URL` / `PRIVATE_KEY`）和 Vite（前端，读 `VITE_*`）读取。
+> Variables are read by `hardhat.config.js` (deploy: `SEPOLIA_RPC_URL` / `PRIVATE_KEY`) and by Vite (frontend: `VITE_*`).
 
 ---
 
-## 四、部署到 Sepolia
+## 4. Deploy to Sepolia
 
-> 以下 4 步全部在**项目根目录**下执行。
+> All four steps are run from the project root.
 
-### 1. 编译合约
+### 1. Compile contracts
 
 ```bash
 pnpm compile
-# 等价于：npx hardhat compile
+# equivalent to: npx hardhat compile
 ```
 
-编译 `contracts/` 下的 Solidity 合约，产物输出到 `artifacts/` 和 `cache/`。
+Compiles the Solidity contracts under `contracts/`; artifacts go to `artifacts/` and `cache/`.
 
-### 2. 执行部署脚本
+### 2. Run the deploy script
 
 ```bash
 pnpm deploy:sepolia
-# 等价于：npx hardhat run scripts/deploy-sepolia.cjs --network sepolia
+# equivalent to: npx hardhat run scripts/deploy-sepolia.cjs --network sepolia
 ```
 
-脚本位于 `scripts/deploy-sepolia.cjs`。它会部署全部合约（STB、GOV、ProtocolEngine、CollateralVault、ChainlinkPriceOracle、ProtocolTreasury、GOVStaking、Governor、Timelock、DIDRegistry、SwapRouter 等），完成合约间的接线（setProtocolEngine / setGovernor / setDIDRegistry 等），并把地址写入根目录的 `deployments-sepolia.json`。
+The script (at `scripts/deploy-sepolia.cjs`) deploys all contracts (STB, GOV, ProtocolEngine, CollateralVault, ChainlinkPriceOracle, ProtocolTreasury, GOVStaking, Governor, Timelock, DIDRegistry, SwapRouter, …), wires them together (setProtocolEngine / setGovernor / setDIDRegistry, …), and writes the addresses to `deployments-sepolia.json`.
 
-### 3. 喂价说明
+### 3. Price feeds
 
-ETH/USD 和 USDC/USD 使用**官方 Chainlink Sepolia 喂价**（实时价格）。STB/USD、GOV/USD 为自定义代币，无官方喂价，由 `scripts/deploy-sepolia.cjs` 部署 mock 喂价（STB=$1、GOV=$0.5），部署后价格立即可用。
+ETH/USD and USDC/USD use **official Chainlink Sepolia feeds** (live prices). STB/USD and GOV/USD are custom tokens with no official feed, so the deploy script deploys mock feeds (STB = $1, GOV = $0.5), available immediately after deployment.
 
-> `deploy-sepolia.cjs` 已把 `maxPriceStaleness` 设为 1 年（31536000 秒），保证 mock 喂价的固定时间戳不会被判定为过期。若此前部署遗留了失效喂价，可用 `pnpm fix:price-feeds` 一键替换；`pnpm fix:staleness` 用于单独修复过期阈值。
+> The deploy script sets `maxPriceStaleness` to 1 year (31536000 s) so the fixed timestamps of mock feeds are never rejected as stale. If a previous deployment left stale feeds, `pnpm fix:price-feeds` replaces them; `pnpm fix:staleness` fixes the staleness threshold separately.
 
-### 4. （可选）验证合约
+### 4. (Optional) verify contracts
 
 ```bash
 npx hardhat run scripts/verify-sepolia.cjs --network sepolia
@@ -119,126 +117,122 @@ npx hardhat run scripts/verify-sepolia.cjs --network sepolia
 
 ---
 
-## 五、部署后要修改的文件
+## 5. Files to modify after deployment
 
-### 自动同步（无需手动改）
+### Auto-synced (no manual edit)
 
-**`client/src/lib/contracts.ts`**（前端合约地址）
+**`client/src/lib/contracts.ts`** (frontend contract addresses)
 
-`pnpm deploy:sepolia` 部署时，脚本会**自动**：
-1. 把 `SEPOLIA_CONTRACTS` 常量里的合约地址同步更新（与 `deployments-sepolia.json` 一致）
-2. 创建 USDC/STB 的 Uniswap V3 池（1:1，费率 0.3%），并把池地址一并同步到 `STBUSDC_LP`
+During `pnpm deploy:sepolia`, the script automatically:
+1. Syncs the addresses in the `SEPOLIA_CONTRACTS` constant (matching `deployments-sepolia.json`)
+2. Creates the USDC/STB Uniswap V3 pool (1:1, 0.3% fee) and syncs the pool address to `STBUSDC_LP`
 
-全部无需手动改。
+### May need to change
 
-### 可能需要改
+**`.env`** (root) — update `SEPOLIA_RPC_URL`, `VITE_SEPOLIA_RPC_URL`, `PRIVATE_KEY`, `VITE_WALLET_CONNECT_PROJECT_ID` if you switch RPC or deployer.
 
-**`.env`**（根目录）
+### Usually no change needed
 
-如更换了 RPC 或部署账户，更新 `SEPOLIA_RPC_URL`、`VITE_SEPOLIA_RPC_URL`、`PRIVATE_KEY`、`VITE_WALLET_CONNECT_PROJECT_ID`。
+- **`client/src/lib/web3Config.ts`**: reads RPC via `import.meta.env.VITE_SEPOLIA_RPC_URL`.
+- **`deployments-sepolia.json`** (root): auto-generated by the deploy script.
 
-### 一般不用改
+### Local development
 
-- **`client/src/lib/web3Config.ts`**：通过 `import.meta.env.VITE_SEPOLIA_RPC_URL` 读 RPC，正常无需改动；只在换链或增删 fallback RPC 时改。
-- **`deployments-sepolia.json`**（根目录）：由部署脚本自动生成，勿手改。
-
-### 本地开发相关
-
-本项目**仅支持 Sepolia 网络**（无本地 Hardhat 链支持），前端合约地址固定在 `client/src/lib/contracts.ts` 的 `SEPOLIA_CONTRACTS` 中。
+This project is **Sepolia-only** (no local Hardhat chain support). Frontend contract addresses are fixed in `SEPOLIA_CONTRACTS` in `client/src/lib/contracts.ts`.
 
 ---
 
-## 六、本地运行
+## 6. Run locally
 
-> 全部在**项目根目录**下执行。启动后浏览器访问 `http://localhost:3000`。
+> Run from the project root; open http://localhost:3000 after startup.
 
-### 方式 A：一键启动（推荐）
+### Option A: one command (recommended)
 
 ```bash
 pnpm dev
 ```
 
-启动开发服务器，`server/` 的 Express + tRPC 后端与 `client/` 的 Vite 前端**同进程**（开发模式自动集成），默认 `http://localhost:3000`（端口被占用会自动顺延）。
+Starts the Express + tRPC backend in `server/` together with the Vite frontend in `client/` in one process, defaulting to `http://localhost:3000` (auto-increments if the port is taken).
 
-### 方式 B：只启动前端
+### Option B: frontend only
 
 ```bash
-pnpm frontend    # 仅 Vite 前端（不含后端 tRPC）
+pnpm frontend    # Vite frontend only (no tRPC backend)
 ```
 
 ---
 
-## 七、常用命令
+## 7. Common commands
 
-> 均在**项目根目录**下执行。
+> All run from the project root.
 
-| 命令 | 说明 |
-|------|------|
-| `pnpm install` | 安装依赖 |
-| `pnpm dev` | 启动开发服务器（前后端一体） |
-| `pnpm frontend` | 仅启动前端 Vite |
-| `pnpm compile` | 编译合约 |
-| `pnpm deploy:sepolia` | 部署到 Sepolia |
-| `pnpm fix:price-feeds` | 修复 USDC/USD 等 mock 喂价 |
-| `pnpm fix:staleness` | 修复喂价过期阈值 |
-| `pnpm check` | TypeScript 类型检查 |
-| `pnpm test` | 运行前端单元测试（Vitest） |
-| `npx hardhat test` | 运行合约测试（Hardhat） |
-| `pnpm build` | 生产构建 |
+| Command | Description |
+|---------|-------------|
+| `pnpm install` | Install dependencies |
+| `pnpm dev` | Start dev server (frontend + backend) |
+| `pnpm frontend` | Frontend only (Vite) |
+| `pnpm compile` | Compile contracts |
+| `pnpm deploy:sepolia` | Deploy to Sepolia |
+| `pnpm fix:price-feeds` | Fix USDC/USD and other mock feeds |
+| `pnpm fix:staleness` | Fix price-feed staleness threshold |
+| `pnpm check` | TypeScript type check |
+| `pnpm test` | Frontend unit tests (Vitest) |
+| `npx hardhat test` | Contract tests (Hardhat) |
+| `pnpm build` | Production build |
 
 ---
 
-## 八、目录结构（详细）
+## 8. Directory structure
 
-所有路径都相对于项目根目录 `stablecoin-system/`。
+All paths are relative to the project root.
 
 ```
-stablecoin-system/
+project-root/
 │
-├── contracts/                  # Solidity 智能合约源码（部署相关）
+├── contracts/                  # Solidity contracts (deployment)
 │   ├── core/                   #   STB / GOV / ProtocolEngine / CollateralVault
 │   │                           #   ChainlinkPriceOracle / ProtocolTreasury / GOVStaking
-│   ├── governance/             #   Governor / Timelock（DAO 治理）
+│   ├── governance/             #   Governor / Timelock (DAO governance)
 │   ├── did/                    #   DIDRegistry / VerifiableCredential / IdentityAttribute
 │   ├── rewards/                #   GOVRewardDistributor / GOVAirdrop / LiquidityMining
-│   ├── swap/                   #   SwapRouter（封装 Uniswap V3）
-│   ├── interfaces/             #   Chainlink 聚合器接口
-│   └── mocks/                  #   MockV3Aggregator（喂价 mock）等
+│   ├── swap/                   #   SwapRouter (wraps Uniswap V3)
+│   ├── interfaces/             #   Chainlink aggregator interfaces
+│   └── mocks/                  #   MockV3Aggregator (price-feed mocks), etc.
 │
-├── scripts/                    # 部署 / 诊断 / 修复脚本（部署相关）
-│   ├── deploy-sepolia.cjs      #   Sepolia 部署主脚本
-│   ├── fix-price-feeds.cjs     #   修复 ETH/USD、USDC/USD 喂价
-│   └── fix-staleness.cjs       #   修复喂价过期阈值
+├── scripts/                    # deploy / diagnose / fix scripts
+│   ├── deploy-sepolia.cjs      #   main Sepolia deploy script
+│   ├── fix-price-feeds.cjs     #   fix ETH/USD, USDC/USD feeds
+│   └── fix-staleness.cjs       #   fix staleness threshold
 │
-├── server/                     # Node.js 后端（运行相关）
-│   └── _core/                  #   Express + tRPC 服务入口 / 路由
+├── server/                     # Node.js backend (runtime)
+│   └── _core/                  #   Express + tRPC entry / routes
 │
-├── client/                     # React 前端（运行相关，部署后要改这里）
-│   ├── src/pages/              #   各功能页面（Issuer/Swap/Holder/Admin 等）
-│   └── src/lib/                #   合约地址 + ABI + web3 配置
-│       ├── contracts.ts        #     ★ 部署后要改的合约地址
-│       └── web3Config.ts       #     wagmi/viem 网络配置
+├── client/                     # React frontend (runtime)
+│   ├── src/pages/              #   feature pages (Issuer/Swap/Holder/Admin, …)
+│   └── src/lib/                #   contract addresses + ABI + web3 config
+│       ├── contracts.ts        #     ★ contract addresses (update after deploy)
+│       └── web3Config.ts       #     wagmi/viem network config
 │
-├── shared/                     # 前后端共享类型与常量
-├── test/                       # 合约测试
+├── shared/                     # shared types & constants
+├── test/                       # contract tests
 │
-├── .env                        # ★ 环境变量（RPC / 私钥 / WalletConnect）
-├── hardhat.config.js           # Hardhat 配置（网络、solidity 版本）
-├── package.json                # 依赖与 npm 脚本（pnpm 命令入口）
-├── vite.config.ts              # Vite 前端构建配置
-└── deployments-sepolia.json    # Sepolia 部署产物（部署脚本自动生成）
+├── .env                        # ★ env vars (RPC / private key / WalletConnect)
+├── hardhat.config.js           # Hardhat config (networks, solc version)
+├── package.json                # dependencies & npm scripts (pnpm entry)
+├── vite.config.ts              # Vite frontend build config
+└── deployments-sepolia.json    # Sepolia deployment output (auto-generated)
 ```
 
-标 ★ 的是需要按自己环境修改的关键文件。
+Files marked ★ are the ones you need to adapt to your own environment.
 
 ---
 
-## 九、Sepolia 已部署合约地址
+## 9. Deployed contract addresses (Sepolia)
 
-> 以根目录 `deployments-sepolia.json` 为唯一权威来源，下表为当前快照。
+> `deployments-sepolia.json` is the single source of truth; the table below is a snapshot.
 
-| 合约 | 地址 |
-|------|------|
+| Contract | Address |
+|----------|---------|
 | STB | `0x89895f19E49B1dc381f2f6e1dE944fb1A577d387` |
 | GOV | `0xc8bb7f7188c97857ad8DBFa5692675A6b297d750` |
 | ProtocolEngine | `0xae835061F3B1662d145d8bbBAEC32eefb8326c7F` |
@@ -251,29 +245,29 @@ stablecoin-system/
 | DIDRegistry | `0xc9663460B08971c639f8741d6cCdfbcB03E23A2b` |
 | SwapRouter | `0x225E011242c88a32131cEEb3Dfe5D7eB334043FD` |
 | MockWETH | `0x5F9F90B25aF9531cFBEB294BCF3f17fcb0983502` |
-| USDC（Circle 官方） | `0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238` |
+| USDC (Circle official) | `0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238` |
 
-喂价：
+Price feeds:
 
-| 喂价 | 地址 | 价格 | 来源 |
-|------|------|------|------|
-| ETH/USD | `0x694AA1769357215DE4FAC081bf1f309aDC325306` | 实时 | Chainlink 官方 |
-| USDC/USD | `0xA2F78ab2355fe2f984D808B5CeE7FD0A93D5270E` | 实时 | Chainlink 官方 |
+| Feed | Address | Price | Source |
+|------|---------|-------|--------|
+| ETH/USD | `0x694AA1769357215DE4FAC081bf1f309aDC325306` | live | Chainlink official |
+| USDC/USD | `0xA2F78ab2355fe2f984D808B5CeE7FD0A93D5270E` | live | Chainlink official |
 | STB/USD | `0x419c87469380dd52900912724997d81027bE0a13` | $1.00 | mock |
 | GOV/USD | `0x249faca67fEf99368DA84e07865b3df6C587a490` | $0.50 | mock |
 
 ---
 
-## 十、核心机制速览
+## 10. Core mechanism overview
 
-### 抵押率（CR）
+### Collateral ratio (CR)
 
-- 默认抵押率 **150%**，可由治理调整
-- DID 等级越高，抵押率要求越低（每级减 5%，`getEffectiveCollateralRatio()`）：
+- Default collateral ratio **150%**, adjustable via governance
+- Higher DID level lowers the required ratio (5% per level, `getEffectiveCollateralRatio()`):
 
-| DID 等级 | 抵押率减免 | 抵押率要求 | 铸币额度乘数 |
-|---------|-----------|-----------|-------------|
-| 无（Level 0） | 0% | 150% | 1x |
+| DID level | Ratio discount | Required ratio | Mint quota multiplier |
+|-----------|---------------|----------------|----------------------|
+| None (Level 0) | 0% | 150% | 1x |
 | Level 1 | 5% | 142.5% | 2x |
 | Level 2 | 10% | 135% | 3x |
 | Level 3 | 15% | 127.5% | 4x |
@@ -285,13 +279,13 @@ stablecoin-system/
 | Level 9 | 45% | 82.5% | 10x |
 | Level 10 | 50% | 75% | 11x |
 
-### DID 身份等级（行为积分驱动）
+### DID identity level (behavior-score driven)
 
-DID 等级（1–10）**只由行为积分（behaviorScore）决定，与 GOV 持有量无关**。注册时默认 Level 1、0 积分。
+DID level (1–10) is determined **only by behavior score (`behaviorScore`), independent of GOV holdings**. Registration defaults to Level 1 with 0 points.
 
-| 行为积分 | 等级 |
-|---------|------|
-| 0–4 | 1（默认） |
+| Behavior score | Level |
+|----------------|-------|
+| 0–4 | 1 (default) |
 | 5–14 | 2 |
 | 15–29 | 3 |
 | 30–49 | 4 |
@@ -302,74 +296,74 @@ DID 等级（1–10）**只由行为积分（behaviorScore）决定，与 GOV �
 | 180–224 | 9 |
 | ≥225 | 10 |
 
-积分只能通过链上行为累积（由 ProtocolEngine / Governor 自动调用 `recordBehavior` 记账）：
+Points accumulate only through on-chain behavior (recorded automatically by ProtocolEngine / Governor via `recordBehavior`):
 
-| 行为 | 积分 |
-|------|------|
-| 首次铸造 STB | +10 |
-| 之后每铸造 100 STB | +1 |
-| 成功赎回/还款 | +5 |
-| 参与治理投票 | +2 |
-| 被清算 | −40 |
+| Behavior | Points |
+|----------|--------|
+| First STB mint | +10 |
+| Each additional 100 STB minted | +1 |
+| Successful redeem / repay | +5 |
+| Governance vote | +2 |
+| Getting liquidated | −40 |
 
-DID 等级越高，收益体现在三处：抵押率要求更低（上表）、铸币额度乘数更高（上表）、治理投票权重更高。
+Higher DID level benefits three areas: lower collateral requirement (table above), higher mint-quota multiplier (table above), and higher governance voting weight.
 
-### GOV 代币定位
+### GOV token
 
-GOV 是治理代币（ERC20，18 位小数），在系统中有三重角色：
+GOV is the governance token (ERC20, 18 decimals) with three roles:
 
-1. **治理投票权**：投票权重 = GOV 余额 × DID 等级倍率，提案通过门槛为总供应量 4%
-2. **铸币配额**：1 GOV = 10 STB 铸造额度（`quotaRatio`），再乘 DID 等级乘数
-3. **铸币质押物**：铸 STB 需锁定 STB 面值 10% 的 GOV（`govPortion`），自动质押进 GOVStaking 赚 STB 奖励，赎回时返还
+1. **Voting power**: voting weight = GOV balance × DID level multiplier; proposal quorum is 4% of total supply
+2. **Mint quota**: 1 GOV = 10 STB minting quota (`quotaRatio`), scaled by the DID-level multiplier
+3. **Mint collateral**: minting STB requires staking 10% of the STB face value in GOV (`govPortion`), auto-staked into GOVStaking to earn STB rewards and returned on redemption
 
-GOV 来源：初始供应（部署者）、首次铸 STB 奖励（GOVRewardDistributor）、流动性挖矿（LiquidityMining）、空投（GOVAirdrop）。只有 ProtocolEngine 可增发/销毁 GOV。
+GOV sources: initial supply (deployer), first-mint reward (GOVRewardDistributor), liquidity mining (LiquidityMining), airdrop (GOVAirdrop). Only ProtocolEngine can mint/burn GOV.
 
-### 清算
+### Liquidation
 
-- 整体抵押率低于 **110%**（`liquidationThreshold`）触发可清算
-- 清算路径：第三方 `liquidate()`（5% 奖金）、Owner `autoLiquidate()`、Guardian `guardianRedeem()`、Owner `rescueBackstop()`
-- 单次最多清算 50% 债务（`maxLiquidationRatio`）
-- 另有账户冻结（`frozenAccounts`）与协议暂停（`whenNotPaused`）风控
-
----
-
-## 十一、DID 身份注册使用
-
-### 入口
-
-三种方式进入 DID 页面（路由 `/did`）：
-
-1. 首页 "DID Profile" 卡片
-2. 顶部导航栏右侧的圆形头像图标
-3. Admin / Governance / Regulator 页面的 "View Profile / View Details" 菜单
-
-### 注册步骤
-
-1. 连接 MetaMask（Sepolia），进入 DID 页面
-2. 未注册时显示 "Register Your DID" 表单：
-   - **Public Keys**：必填，至少一个（可填任意字符串，如你的钱包地址）
-   - **Service Endpoints**：可选，可留空
-3. 点 **Register DID** → MetaMask 确认交易
-4. 成功后自动生成 DID：`did:stb:0x你的钱包地址`，状态 Registered、Level 1、信誉 0
-
-### 注册后可用功能
-
-| 功能 | 说明 |
-|------|------|
-| NFT 头像 | 设置 ERC721/ERC1155 NFT 为头像（需持有该 NFT 且合约被 Admin 白名单） |
-| 身份属性 | 存加密 key-value（如 name/email），可选公开或私有 |
-| 可验证凭证 | 查看 KYC / 信用等已颁发凭证 |
-
-> 注意：凭证颁发、发行者授权、手动改 DID 等级/信誉等操作**目前前端没有 UI**，需 owner 或授权发行者用脚本/Hardhat 直接调用合约（`authorizeIssuer` / `issueCredential` / `updateDIDLevel` / `updateReputation`）。
+- Triggered when overall collateral ratio falls below **110%** (`liquidationThreshold`)
+- Liquidation paths: third-party `liquidate()` (5% bonus), Owner `autoLiquidate()`, Guardian `guardianRedeem()`, Owner `rescueBackstop()`
+- At most 50% of debt per liquidation (`maxLiquidationRatio`)
+- Additional risk controls: account freeze (`frozenAccounts`) and protocol pause (`whenNotPaused`)
 
 ---
 
-## 十二、测试
+## 11. DID registration
 
-> 均在**项目根目录**下执行。
+### Entry points
+
+Three ways to reach the DID page (route `/did`):
+
+1. The "DID Profile" card on the home page
+2. The round avatar icon on the top-right of the nav bar
+3. The "View Profile / View Details" menu on the Admin / Governance / Regulator pages
+
+### Registration steps
+
+1. Connect MetaMask (Sepolia) and open the DID page
+2. When unregistered, a "Register Your DID" form appears:
+   - **Public Keys**: required, at least one (any string, e.g. your wallet address)
+   - **Service Endpoints**: optional, may be empty
+3. Click **Register DID** → confirm in MetaMask
+4. A DID is auto-generated: `did:stb:0xYourWalletAddress`, status Registered, Level 1, reputation 0
+
+### Features after registration
+
+| Feature | Description |
+|---------|-------------|
+| NFT avatar | Set an ERC721/ERC1155 NFT as avatar (must own the NFT and the contract must be whitelisted by Admin) |
+| Identity attributes | Store encrypted key-value data (e.g. name/email), public or private |
+| Verifiable credentials | View issued credentials (KYC / credit, etc.) |
+
+> Note: credential issuance, issuer authorization, and manual DID level / reputation changes currently have **no frontend UI** — the owner or an authorized issuer must call the contract directly via script/Hardhat (`authorizeIssuer` / `issueCredential` / `updateDIDLevel` / `updateReputation`).
+
+---
+
+## 12. Tests
+
+> Run from the project root.
 
 ```bash
-pnpm test              # 前端单元测试（Vitest + React Testing Library）
-npx hardhat test       # 合约测试（Hardhat）
-pnpm check             # TypeScript 类型检查
+pnpm test              # frontend unit tests (Vitest + React Testing Library)
+npx hardhat test       # contract tests (Hardhat)
+pnpm check             # TypeScript type check
 ```
