@@ -12,6 +12,32 @@ An **over-collateralized stablecoin** protocol running on the Ethereum Sepolia t
 
 The frontend integrates Uniswap V3 market making, a custom SwapRouter, DAO governance, DID identity, and other full DeFi features.
 
+## Screenshots
+
+| Home | Issuer (mint / redeem) |
+|------|-------------------------|
+| ![Home](screenshots/home.JPG) | ![Issuer](screenshots/issuer.JPG) |
+
+| Swap | Pool Manager |
+|------|--------------|
+| ![Swap](screenshots/swap.JPG) | ![Pool Manager](screenshots/pool-manager.JPG) |
+
+| Governance | Liquidity Mining |
+|------------|------------------|
+| ![Governance](screenshots/governance.JPG) | ![Liquidity Mining](screenshots/liquidity-mining.JPG) |
+
+| Holder (1) | Holder (2) |
+|------------|------------|
+| ![Holder 1](screenshots/holder1.JPG) | ![Holder 2](screenshots/holder2.JPG) |
+
+| Admin | Regulator |
+|--------|-----------|
+| ![Admin](screenshots/admin.JPG) | ![Regulator](screenshots/regulator.JPG) |
+
+| Risk Manager | |
+|--------------|---|
+| ![Risk Manager](screenshots/risk.JPG) | |
+
 ---
 
 ## 0. Project location

@@ -12,6 +12,32 @@
 
 前端集成 Uniswap V3 做市、自定义 SwapRouter 兑换、DAO 治理、DID 身份等完整 DeFi 功能。
 
+## 界面截图
+
+| 首页 | 铸币 / 赎回 |
+|------|-------------|
+| ![首页](screenshots/home.JPG) | ![铸币/赎回](screenshots/issuer.JPG) |
+
+| 兑换 | 流动性管理 |
+|------|-----------|
+| ![兑换](screenshots/swap.JPG) | ![流动性管理](screenshots/pool-manager.JPG) |
+
+| 治理 | 流动性挖矿 |
+|------|-----------|
+| ![治理](screenshots/governance.JPG) | ![流动性挖矿](screenshots/liquidity-mining.JPG) |
+
+| 持币者 (1) | 持币者 (2) |
+|-----------|-----------|
+| ![持币者1](screenshots/holder1.JPG) | ![持币者2](screenshots/holder2.JPG) |
+
+| 管理员 | 监管 |
+|--------|------|
+| ![管理员](screenshots/admin.JPG) | ![监管](screenshots/regulator.JPG) |
+
+| 风控 | |
+|------|---|
+| ![风控](screenshots/risk.JPG) | |
+
 ---
 
 ## 〇、项目位置（重要）
