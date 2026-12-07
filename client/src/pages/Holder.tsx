@@ -1649,30 +1649,11 @@ export default function Holder() {
                       type="button"
                       onClick={() => {
                         if (stbDebtAmount === undefined) return;
-                        const totalDebt = Number(formatEther(stbDebtAmount as bigint));
-                        let perCollateralCap = Infinity;
-                        if (redeemAsset && userCollateralBalance && collateralPrices[redeemAsset]) {
-                          const vaultBal = Number(formatUnits(userCollateralBalance as bigint, collateralInfo[redeemAsset]?.decimals || 18));
-                          const price = Number(formatUnits(collateralPrices[redeemAsset]!, 8));
-                          perCollateralCap = vaultBal * price;
-                        }
-                        const maxRedeem = Math.min(totalDebt, perCollateralCap);
-                        setRedeemAmount(maxRedeem > 0 ? maxRedeem.toFixed(4) : '0');
+                        setRedeemAmount(formatEther(stbDebtAmount as bigint));
                       }}
                       className="text-xs font-medium text-orange-600 hover:text-orange-700 underline"
                     >
-                      Max: {(() => {
-                        if (stbDebtAmount === undefined) return '...';
-                        const totalDebt = Number(formatEther(stbDebtAmount as bigint));
-                        let perCollateralCap = Infinity;
-                        if (redeemAsset && userCollateralBalance && collateralPrices[redeemAsset]) {
-                          const vaultBal = Number(formatUnits(userCollateralBalance as bigint, collateralInfo[redeemAsset]?.decimals || 18));
-                          const price = Number(formatUnits(collateralPrices[redeemAsset]!, 8));
-                          perCollateralCap = vaultBal * price;
-                        }
-                        const maxRedeem = Math.min(totalDebt, perCollateralCap);
-                        return `${maxRedeem.toFixed(4)} STB`;
-                      })()}
+                      Max: {stbDebtAmount !== undefined ? `${formatEther(stbDebtAmount as bigint)} STB` : '...'}
                     </button>
                   </div>
                   <Input
