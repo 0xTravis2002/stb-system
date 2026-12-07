@@ -1648,12 +1648,18 @@ export default function Holder() {
                     <button
                       type="button"
                       onClick={() => {
-                        if (stbDebtAmount === undefined) return;
-                        setRedeemAmount(formatEther(stbDebtAmount as bigint));
+                        if (stbBalance === undefined || stbDebtAmount === undefined) return;
+                        // 由于铸币费从用户余额中扣除，实际可赎回额 = min(余额, 债务)
+                        const maxRedeem = (stbBalance as bigint) < (stbDebtAmount as bigint)
+                          ? (stbBalance as bigint)
+                          : (stbDebtAmount as bigint);
+                        setRedeemAmount(formatEther(maxRedeem));
                       }}
                       className="text-xs font-medium text-orange-600 hover:text-orange-700 underline"
                     >
-                      Max: {stbDebtAmount !== undefined ? `${formatEther(stbDebtAmount as bigint)} STB` : '...'}
+                      Max: {stbBalance !== undefined && stbDebtAmount !== undefined
+                        ? `${formatEther((stbBalance as bigint) < (stbDebtAmount as bigint) ? (stbBalance as bigint) : (stbDebtAmount as bigint))} STB`
+                        : '...'}
                     </button>
                   </div>
                   <Input
