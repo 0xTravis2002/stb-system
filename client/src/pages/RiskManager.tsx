@@ -535,7 +535,7 @@ export default function RiskManager() {
               ) : (
                 <>
                   <GaugeChart
-                    value={hasStbCirculation ? actualCollateralRatio : 300}
+                    value={hasStbCirculation ? actualCollateralRatio : 0}
                     label={hasStbCirculation ? riskLevel.toUpperCase() + ' RISK' : 'NO DEBT'}
                     target={targetRatio}
                   />
