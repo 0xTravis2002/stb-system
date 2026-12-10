@@ -1626,6 +1626,33 @@ export default function Holder() {
                     </span>
                     <span className="font-medium text-gray-900">{mintingFee !== undefined ? `${Number(mintingFee) / 100}%` : 'N/A'}</span>
                   </div>
+                  <div className="flex justify-between text-sm">
+                    <span className="text-gray-500 flex items-center gap-1">
+                      You'll Receive
+                      <Tooltip>
+                        <TooltipTrigger>
+                          <HelpCircle className="w-3 h-3" />
+                        </TooltipTrigger>
+                        <TooltipContent>
+                          <p>STB received after deducting the minting fee</p>
+                        </TooltipContent>
+                      </Tooltip>
+                    </span>
+                    <span className="font-medium text-emerald-600">
+                      {(() => {
+                        if (!mintAmount || mintingFee === undefined) return '—';
+                        try {
+                          const mintAmountWei = parseEther(mintAmount);
+                          if (mintAmountWei <= 0n) return '—';
+                          const feeWei = (mintAmountWei * (mintingFee as bigint)) / 10000n;
+                          const receivedWei = mintAmountWei - feeWei;
+                          return `${formatEther(receivedWei)} STB`;
+                        } catch {
+                          return '—';
+                        }
+                      })()}
+                    </span>
+                  </div>
                 </div>
                 <Button 
                   onClick={handleMint}
