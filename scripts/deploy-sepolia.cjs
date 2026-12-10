@@ -83,13 +83,13 @@ async function main() {
   // 5. Add price feeds (ETH/USD + USDC/USD use real Chainlink; STB/GOV use mocks)
   console.log("\n5. Adding price feeds to oracle...");
   const usdcAddr = SEPOLIA_USDC;
-  await oracle.addPriceFeed(hre.ethers.ZeroAddress, ethUsdFeedAddress);
+  await (await oracle.addPriceFeed(hre.ethers.ZeroAddress, ethUsdFeedAddress)).wait();
   console.log("Added ETH/USD Chainlink feed:", ethUsdFeedAddress);
-  await oracle.addPriceFeed(usdcAddr, usdcUsdFeedAddress);
+  await (await oracle.addPriceFeed(usdcAddr, usdcUsdFeedAddress)).wait();
   console.log("Added USDC/USD Chainlink feed for:", usdcAddr);
-  await oracle.addPriceFeed(stbAddress, stbUsdFeedAddress);
+  await (await oracle.addPriceFeed(stbAddress, stbUsdFeedAddress)).wait();
   console.log("Added STB/USD mock feed:", stbUsdFeedAddress);
-  await oracle.addPriceFeed(govAddress, govUsdFeedAddress);
+  await (await oracle.addPriceFeed(govAddress, govUsdFeedAddress)).wait();
   console.log("Added GOV/USD mock feed:", govUsdFeedAddress);
 
   // 6. Deploy CollateralVault
@@ -246,93 +246,93 @@ async function main() {
 
   // Initialize default credential types
   console.log("Initializing default credential types...");
-  await verifiableCredential.configureCredentialType("KYC", true, 365);
-  await verifiableCredential.configureCredentialTypeWithLevel("CREDIT", true, 180, 2);
-  await verifiableCredential.configureCredentialTypeWithLevel("QUALIFICATION", true, 730, 3);
-  await verifiableCredential.configureCredentialType("GOVERNANCE", true, 365);
+  await (await verifiableCredential.configureCredentialType("KYC", true, 365)).wait();
+  await (await verifiableCredential.configureCredentialTypeWithLevel("CREDIT", true, 180, 2)).wait();
+  await (await verifiableCredential.configureCredentialTypeWithLevel("QUALIFICATION", true, 730, 3)).wait();
+  await (await verifiableCredential.configureCredentialType("GOVERNANCE", true, 365)).wait();
 
   // Set ProtocolEngine in STB
-  await stb.setProtocolEngine(engineAddress);
+  await (await stb.setProtocolEngine(engineAddress)).wait();
   console.log("STB: ProtocolEngine set");
 
   // Set ProtocolEngine in GOV
-  await gov.setProtocolEngine(engineAddress);
+  await (await gov.setProtocolEngine(engineAddress)).wait();
   console.log("GOV: ProtocolEngine set");
 
   // Set Governor in GOV
-  await gov.setGovernor(governorAddress);
+  await (await gov.setGovernor(governorAddress)).wait();
   console.log("GOV: Governor set");
 
   // Set DIDRegistry in GOV
-  await gov.setDIDRegistry(didRegistryAddress);
+  await (await gov.setDIDRegistry(didRegistryAddress)).wait();
   console.log("GOV: DIDRegistry set");
 
   // Set ProtocolEngine in Vault
-  await vault.setProtocolEngine(engineAddress);
+  await (await vault.setProtocolEngine(engineAddress)).wait();
   console.log("Vault: ProtocolEngine set");
 
   // Set Governor in Vault
-  await vault.setGovernor(governorAddress);
+  await (await vault.setGovernor(governorAddress)).wait();
   console.log("Vault: Governor set");
 
   // Set Governor in ProtocolEngine
-  await engine.setGovernor(governorAddress);
+  await (await engine.setGovernor(governorAddress)).wait();
   console.log("ProtocolEngine: Governor set");
 
   // Set Timelock in Governor
-  await governor.setTimelock(timelockAddress);
+  await (await governor.setTimelock(timelockAddress)).wait();
   console.log("Governor: Timelock set to", timelockAddress);
-  await governor.setTimelockDelay(timelockDelay);
+  await (await governor.setTimelockDelay(timelockDelay)).wait();
   console.log("Governor: Timelock delay set to", timelockDelay, "s");
 
   // Set DIDRegistry in Governor + initialize DID voting multipliers (levels 5-10)
-  await governor.setDIDRegistry(didRegistryAddress);
+  await (await governor.setDIDRegistry(didRegistryAddress)).wait();
   console.log("Governor: DIDRegistry set");
   for (let i = 5; i <= 10; i++) {
-    await governor.setDIDVotingMultiplier(i, Math.min((i + 1) * 100, 1000));
+    await (await governor.setDIDVotingMultiplier(i, Math.min((i + 1) * 100, 1000))).wait();
   }
   console.log("Governor: DID voting multipliers initialized (levels 5-10)");
 
   // Set DIDRegistry in ProtocolEngine
-  await engine.setDIDRegistry(didRegistryAddress);
+  await (await engine.setDIDRegistry(didRegistryAddress)).wait();
   console.log("ProtocolEngine: DIDRegistry set");
 
   // Set ProtocolEngine in DIDRegistry (for behavior score recording)
-  await didRegistry.setProtocolEngine(engineAddress);
+  await (await didRegistry.setProtocolEngine(engineAddress)).wait();
   console.log("DIDRegistry: ProtocolEngine set");
 
   // Wire ProtocolTreasury and GOVStaking into ProtocolEngine
-  await engine.setTreasury(protocolTreasuryAddress);
+  await (await engine.setTreasury(protocolTreasuryAddress)).wait();
   console.log("ProtocolEngine: Treasury set to", protocolTreasuryAddress);
-  await engine.setGovStakingContract(govStakingAddress);
+  await (await engine.setGovStakingContract(govStakingAddress)).wait();
   console.log("ProtocolEngine: GOVStaking set to", govStakingAddress);
 
   // Set SwapRouter in ProtocolEngine (for autoLiquidation ETH→USDC swap)
-  await engine.setSwapRouter(swapRouterAddress);
+  await (await engine.setSwapRouter(swapRouterAddress)).wait();
   console.log("ProtocolEngine: SwapRouter set to", swapRouterAddress);
 
-  await protocolTreasury.setEngine(engineAddress);
+  await (await protocolTreasury.setEngine(engineAddress)).wait();
   console.log("ProtocolTreasury: Engine set");
-  await protocolTreasury.setStakingContract(govStakingAddress);
+  await (await protocolTreasury.setStakingContract(govStakingAddress)).wait();
   console.log("ProtocolTreasury: Staking contract set");
 
-  await govStaking.setEngine(engineAddress);
+  await (await govStaking.setEngine(engineAddress)).wait();
   console.log("GOVStaking: Engine set");
-  await govStaking.setTreasury(protocolTreasuryAddress);
+  await (await govStaking.setTreasury(protocolTreasuryAddress)).wait();
   console.log("GOVStaking: Treasury set");
 
   // Set DIDRegistry in LiquidityMining
-  await liquidityMining.setDIDRegistry(didRegistryAddress);
+  await (await liquidityMining.setDIDRegistry(didRegistryAddress)).wait();
   console.log("LiquidityMining: DIDRegistry set");
 
   // Add collaterals
   console.log("\nAdding supported collaterals...");
-  await vault.setSupportedCollateral(usdcAddr, true);
-  await vault.setSupportedCollateral(hre.ethers.ZeroAddress, true);
+  await (await vault.setSupportedCollateral(usdcAddr, true)).wait();
+  await (await vault.setSupportedCollateral(hre.ethers.ZeroAddress, true)).wait();
   console.log("Vault: USDC + ETH set as supported");
 
-  await engine.addCollateral(usdcAddr);
-  await engine.addCollateral(hre.ethers.ZeroAddress);
+  await (await engine.addCollateral(usdcAddr)).wait();
+  await (await engine.addCollateral(hre.ethers.ZeroAddress)).wait();
   console.log("ProtocolEngine: USDC + ETH added as collateral");
 
   // Fund incentive contracts with GOV tokens

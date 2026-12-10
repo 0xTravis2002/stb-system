@@ -128,7 +128,10 @@ contract LiquidityMining is Ownable, ReentrancyGuard, IERC721Receiver {
         // DID reward multipliers (100 = 1x)
         didRewardMultipliers[0] = 100; didRewardMultipliers[1] = 200;
         didRewardMultipliers[2] = 300; didRewardMultipliers[3] = 400;
-        didRewardMultipliers[4] = 500;
+        didRewardMultipliers[4] = 500; didRewardMultipliers[5] = 600;
+        didRewardMultipliers[6] = 700; didRewardMultipliers[7] = 800;
+        didRewardMultipliers[8] = 900; didRewardMultipliers[9] = 1000;
+        didRewardMultipliers[10] = 1000;
     }
 
     // ERC-721 receiver (required for safeTransferFrom to this contract)

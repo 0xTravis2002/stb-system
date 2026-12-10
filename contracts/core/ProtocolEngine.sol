@@ -467,9 +467,10 @@ contract ProtocolEngine is Ownable, ReentrancyGuard {
         }
 
         // Track user debt (STB amount that must be repaid to reclaim collateral)
+        // Use stbToMint (after fee) so debt matches the user's actual STB balance
         bool isFirstMint = userDebt[msg.sender] == 0;
-        userDebt[msg.sender] += stbAmount;
-        totalStbDebtByCollateral[collateralToken] += stbAmount;
+        userDebt[msg.sender] += stbToMint;
+        totalStbDebtByCollateral[collateralToken] += stbToMint;
 
         // Record behavior score: first mint +10, every full 100 STB +1
         if (address(didRegistry) != address(0)) {

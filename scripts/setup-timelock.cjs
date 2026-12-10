@@ -1,7 +1,7 @@
 const hre = require("hardhat");
 
 // Sepolia Timelock address (from deployments-sepolia.json)
-const TIMELOCK = "0xaAD7Dc98F58B3038477EDA16271bD64cDAE06884";
+const TIMELOCK = "0xBDA6CB89153DA31696c06CCEE02125314F28DeC1";
 
 const TIMELOCK_ABI = [
   "function grantRole(bytes32 role, address account) external",

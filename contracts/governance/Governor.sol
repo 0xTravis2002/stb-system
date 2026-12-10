@@ -103,6 +103,18 @@ contract ProtocolGovernor is Ownable, ReentrancyGuard {
         didVotingMultipliers[3] = 400;
         // Level 4: 5x
         didVotingMultipliers[4] = 500;
+        // Level 5: 6x
+        didVotingMultipliers[5] = 600;
+        // Level 6: 7x
+        didVotingMultipliers[6] = 700;
+        // Level 7: 8x
+        didVotingMultipliers[7] = 800;
+        // Level 8: 9x
+        didVotingMultipliers[8] = 900;
+        // Level 9: 10x
+        didVotingMultipliers[9] = 1000;
+        // Level 10: 10x (capped at contract limit)
+        didVotingMultipliers[10] = 1000;
     }
     
     /**
