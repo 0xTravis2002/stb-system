@@ -149,6 +149,8 @@ contract ProtocolEngine is Ownable, ReentrancyGuard {
     event AccountFrozen(address indexed account, bool frozen);
     event GovPortionUpdated(uint256 oldPortion, uint256 newPortion);
     event QuotaRatioUpdated(uint256 oldRatio, uint256 newRatio);
+    event GovernorUpdated(address indexed oldGovernor, address indexed newGovernor);
+    event SwapRouterUpdated(address indexed oldRouter, address indexed newRouter);
     event Liquidation(
         address indexed user,
         address indexed liquidator,
@@ -306,7 +308,9 @@ contract ProtocolEngine is Ownable, ReentrancyGuard {
      */
     function setGovernor(address _governor) external onlyOwner {
         require(_governor != address(0), "ProtocolEngine: invalid governor address");
+        address oldGovernor = governor;
         governor = _governor;
+        emit GovernorUpdated(oldGovernor, _governor);
     }
 
     /**
@@ -787,6 +791,7 @@ contract ProtocolEngine is Ownable, ReentrancyGuard {
      * @param _staking Staking contract address
      */
     function setGovStakingContract(address _staking) external onlyOwner {
+        require(_staking != address(0), "ProtocolEngine: invalid staking contract");
         govStakingContract = _staking;
         emit GovStakingContractSet(_staking);
     }
@@ -1081,7 +1086,10 @@ contract ProtocolEngine is Ownable, ReentrancyGuard {
     // ---------- SwapRouter config ----------
 
     function setSwapRouter(address _swapRouter) external onlyOwner {
+        require(_swapRouter != address(0), "ProtocolEngine: invalid swap router");
+        address oldRouter = swapRouter;
         swapRouter = _swapRouter;
+        emit SwapRouterUpdated(oldRouter, _swapRouter);
     }
 
     // ---------- Guardian delegation ----------
@@ -1281,12 +1289,16 @@ contract ProtocolEngine is Ownable, ReentrancyGuard {
         // Seize ETH from vault
         vault.withdrawETH(user, ethToSeize);
 
-        // Swap ETH → USDC via SwapRouter
+        // Swap ETH → USDC via SwapRouter (with slippage protection)
+        uint256 usdcPrice = oracle.getPrice(usdc);
+        uint256 expectedUsdc = (ethToSeize * ethPrice * 1e6) / (1e18 * usdcPrice);
+        uint256 amountOutMin = (expectedUsdc * 95) / 100; // 5% slippage tolerance
+
         uint256 usdcBefore = IERC20(usdc).balanceOf(address(this));
         (bool swapOk, ) = swapRouter.call{value: ethToSeize}(
             abi.encodeWithSignature(
                 "swapExactTokensForTokens(address,address,uint256,uint256,uint256)",
-                address(0), usdc, ethToSeize, uint256(0), block.timestamp + 300
+                address(0), usdc, ethToSeize, amountOutMin, block.timestamp + 300
             )
         );
         require(swapOk, "autoLiquidate: swap failed");

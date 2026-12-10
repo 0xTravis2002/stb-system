@@ -51,6 +51,7 @@ contract DIDRegistry is Ownable, ReentrancyGuard {
     event IssuerAuthorized(address indexed issuer);
     event IssuerRevoked(address indexed issuer);
     event BehaviorRecorded(address indexed user, int256 delta, uint256 newScore);
+    event ProtocolEngineUpdated(address indexed oldEngine, address indexed newEngine);
 
     /**
      * @notice 构造函数
@@ -72,7 +73,9 @@ contract DIDRegistry is Ownable, ReentrancyGuard {
      */
     function setProtocolEngine(address _engine) external onlyOwner {
         require(_engine != address(0), "Invalid engine address");
+        address oldEngine = protocolEngine;
         protocolEngine = _engine;
+        emit ProtocolEngineUpdated(oldEngine, _engine);
     }
 
     /**

@@ -346,6 +346,7 @@ contract ProtocolGovernor is Ownable, ReentrancyGuard {
      * @param _timelock The Timelock contract address
      */
     function setTimelock(address _timelock) external onlyOwner {
+        require(_timelock != address(0), "Governor: invalid timelock address");
         timelock = _timelock;
     }
 

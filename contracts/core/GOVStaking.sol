@@ -48,11 +48,13 @@ contract GOVStaking is Ownable {
     }
 
     function setEngine(address _engine) external onlyOwner {
+        require(_engine != address(0), "GOVStaking: invalid engine address");
         engine = _engine;
         emit EngineSet(_engine);
     }
 
     function setTreasury(address _treasury) external onlyOwner {
+        require(_treasury != address(0), "GOVStaking: invalid treasury address");
         treasury = _treasury;
     }
 

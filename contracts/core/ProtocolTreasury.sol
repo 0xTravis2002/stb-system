@@ -17,10 +17,12 @@ contract ProtocolTreasury is Ownable {
     }
 
     function setEngine(address _engine) external onlyOwner {
+        require(_engine != address(0), "Treasury: invalid engine address");
         engine = _engine;
     }
 
     function setStakingContract(address _staking) external onlyOwner {
+        require(_staking != address(0), "Treasury: invalid staking contract");
         stakingContract = _staking;
     }
 
