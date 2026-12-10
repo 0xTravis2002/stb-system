@@ -1448,35 +1448,36 @@ export default function Holder() {
                       type="button"
                       onClick={() => {
                         if (govBalance === undefined || quotaRatio === undefined) return;
-                        const govAmount = Number(formatEther(govBalance as bigint));
-                        const multiplier = didQuotaMultiplier ? Number(didQuotaMultiplier) : 1;
-                        const govCap = govAmount * Number(quotaRatio) * multiplier;
-                        let perCollateralCap = Infinity;
+                        const multiplier = didQuotaMultiplier ?? 1n;
+                        const govCapWei = (govBalance as bigint) * (quotaRatio as bigint) * multiplier;
+                        let maxMintWei = govCapWei;
                         if (mintCollateral && collateralBalances[mintCollateral] && collateralPrices[mintCollateral] && effectiveCollateralRatio) {
-                          const balance = Number(formatUnits(collateralBalances[mintCollateral]!, collateralInfo[mintCollateral]?.decimals || 18));
-                          const price = Number(formatUnits(collateralPrices[mintCollateral]!, 8));
-                          const cr = Number(effectiveCollateralRatio) / 10000;
-                          perCollateralCap = (balance * price) / cr;
+                          const balanceWei = collateralBalances[mintCollateral]!;
+                          const priceWei = collateralPrices[mintCollateral]!;
+                          const decimals = BigInt(collateralInfo[mintCollateral]?.decimals || 18);
+                          const cr = effectiveCollateralRatio as bigint;
+                          // 抵押品可铸上限（wei）：balance * price * 10000 * 1e18 / (10^decimals * cr * stbPrice(1e8))
+                          const perCollateralCapWei = (balanceWei * priceWei * 10000n * 10n ** 18n) / (10n ** decimals * cr * 10n ** 8n);
+                          if (perCollateralCapWei < maxMintWei) maxMintWei = perCollateralCapWei;
                         }
-                        const maxMint = Math.min(govCap, perCollateralCap);
-                        setMintAmount(maxMint > 0 ? maxMint.toFixed(4) : '0');
+                        setMintAmount(maxMintWei > 0n ? formatEther(maxMintWei) : '0');
                       }}
                       className="text-xs font-medium text-emerald-600 hover:text-emerald-700 underline"
                     >
                       Max: {(() => {
                         if (govBalance === undefined || quotaRatio === undefined) return '...';
-                        const govAmount = Number(formatEther(govBalance as bigint));
-                        const multiplier = didQuotaMultiplier ? Number(didQuotaMultiplier) : 1;
-                        const govCap = govAmount * Number(quotaRatio) * multiplier;
-                        let perCollateralCap = Infinity;
+                        const multiplier = didQuotaMultiplier ?? 1n;
+                        const govCapWei = (govBalance as bigint) * (quotaRatio as bigint) * multiplier;
+                        let maxMintWei = govCapWei;
                         if (mintCollateral && collateralBalances[mintCollateral] && collateralPrices[mintCollateral] && effectiveCollateralRatio) {
-                          const balance = Number(formatUnits(collateralBalances[mintCollateral]!, collateralInfo[mintCollateral]?.decimals || 18));
-                          const price = Number(formatUnits(collateralPrices[mintCollateral]!, 8));
-                          const cr = Number(effectiveCollateralRatio) / 10000;
-                          perCollateralCap = (balance * price) / cr;
+                          const balanceWei = collateralBalances[mintCollateral]!;
+                          const priceWei = collateralPrices[mintCollateral]!;
+                          const decimals = BigInt(collateralInfo[mintCollateral]?.decimals || 18);
+                          const cr = effectiveCollateralRatio as bigint;
+                          const perCollateralCapWei = (balanceWei * priceWei * 10000n * 10n ** 18n) / (10n ** decimals * cr * 10n ** 8n);
+                          if (perCollateralCapWei < maxMintWei) maxMintWei = perCollateralCapWei;
                         }
-                        const maxMint = Math.min(govCap, perCollateralCap);
-                        return `${maxMint.toFixed(4)} STB`;
+                        return `${formatEther(maxMintWei)} STB`;
                       })()}
                     </button>
                   </div>
