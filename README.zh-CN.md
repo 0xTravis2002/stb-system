@@ -397,3 +397,23 @@ pnpm test              # 前端单元测试（Vitest + React Testing Library）
 npx hardhat test       # 合约测试（Hardhat）
 pnpm check             # TypeScript 类型检查
 ```
+
+## 十三、安全审计
+
+本项目经过三层审计，形成「发现 → 修复 → 复测」闭环：
+
+| 审计方式 | 结果 |
+|----------|------|
+| 人工代码审计 | 发现 2 个高危 + 1 个中危经济逻辑漏洞 |
+| Slither 静态分析 | 61 合约 / 102 检测器 / 357 结果，全为 INFO 级（无 HIGH/MEDIUM）|
+| Medusa 不变量模糊测试 | 覆盖全部业务合约，37 项测试（含 5 项不变量）全过 |
+
+**已修复的高危/中危问题**：
+
+- **H-1 铸币费债务错配**：0.3% 铸币费按全额记债，导致无法全额赎回。已修复。
+- **H-2 铸币抵押品复用（资不抵债）**：`mintSTB` 复用已有抵押品却未计入已有债务，两笔铸币即可把抵押率拉到 75%。由 Medusa 的 `property_solvency` 不变量捕获，已修复。
+- **M-1 DID 倍率只初始化到 Level 4**：Level 5–10 收益归零。已修复。
+
+**Medusa 复测**：修复后以覆盖 core/governance/DID/rewards/staking 全部合约的 harness 复测（约 250 万次调用、5 分钟），**37/37 通过，`property_solvency` 复测 PASS**。
+
+详细报告见 [`AUDIT_REPORT.md`](./AUDIT_REPORT.md)。

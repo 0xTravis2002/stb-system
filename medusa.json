@@ -1,0 +1,20 @@
+{
+  "fuzzing": {
+    "workers": 10,
+    "timeout": 300,
+    "callSequenceLength": 150,
+    "targetContracts": ["MedusaInvariants"],
+    "deployerAddress": "0x1234"
+  },
+  "compilation": {
+    "platform": "crytic-compile",
+    "platformConfig": {
+      "target": ".",
+      "args": [
+        "--compile-force-framework",
+        "foundry",
+        "--foundry-compile-all"
+      ]
+    }
+  }
+}

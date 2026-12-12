@@ -1,0 +1,156 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.20;
+
+import { ProtocolEngine } from "./core/ProtocolEngine.sol";
+import { MockUSDC } from "./mocks/MockUSDC.sol";
+import { STB } from "./core/STB.sol";
+import { GOV } from "./core/GOV.sol";
+import { CollateralVault } from "./core/CollateralVault.sol";
+import { ChainlinkPriceOracle } from "./core/ChainlinkPriceOracle.sol";
+import { MockV3Aggregator } from "./mocks/MockV3Aggregator.sol";
+import { IERC20 } from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
+
+interface Vm {
+    function prank(address msgSender) external;
+    function startPrank(address msgSender) external;
+    function stopPrank() external;
+    function deal(address account, uint256 newBalance) external;
+}
+
+contract MedusaInvariants {
+    Vm constant vm = Vm(address(uint160(uint256(keccak256("hevm cheat code")))));
+
+    ProtocolEngine public engine;
+    MockUSDC public usdc;
+    STB public stb;
+    GOV public gov;
+    CollateralVault public vault;
+    ChainlinkPriceOracle public oracle;
+
+    address public victim = address(0x1111);
+
+    constructor() {
+        // 1. 基础部署
+        usdc = new MockUSDC();
+        stb = new STB(address(this));
+        gov = new GOV(address(this), 1000000 * 10**18);
+
+        oracle = new ChainlinkPriceOracle(address(this), 31536000);
+        MockV3Aggregator ethFeed = new MockV3Aggregator(8, 2000 * 10**8);
+        MockV3Aggregator usdcFeed = new MockV3Aggregator(8, 1 * 10**8);
+        MockV3Aggregator stbFeed = new MockV3Aggregator(8, 1 * 10**8);
+        oracle.addPriceFeed(address(0), address(ethFeed));
+        oracle.addPriceFeed(address(usdc), address(usdcFeed));
+        oracle.addPriceFeed(address(stb), address(stbFeed));
+
+        vault = new CollateralVault(address(this));
+        
+        engine = new ProtocolEngine(
+            address(this),
+            address(stb),
+            address(gov),
+            payable(address(vault)),
+            address(oracle),
+            15000 // 150% 初始抵押率
+        );
+
+        // 2. 配置权限
+        stb.setProtocolEngine(address(engine));
+        gov.setProtocolEngine(address(engine));
+        vault.setProtocolEngine(address(engine));
+        vault.setSupportedCollateral(address(usdc), true);
+        engine.addCollateral(address(usdc));
+
+        // ==========================================
+        // 👇 这里是专业版的“上帝之手”操作
+        // ==========================================
+        // 给金库塞入 100,000 USDC，作为系统的底池
+        usdc.mint(address(vault), 200000 * 10**6);
+        
+        // 强行篡改 Engine 的账本：让倒霉蛋(victim)欠系统 100,000 STB！
+        // 注意：setUserDebt 和 setTotalStbDebtByCollateral 是你引擎里的 onlyOwner 函数。
+        // 因为当前测试合约就是 Owner，所以可以直接强行改账本，制造一个坏账！
+        engine.setUserDebt(victim, 100000 * 10**18);
+        engine.setTotalStbDebtByCollateral(address(usdc), 100000 * 10**18);
+        
+        // 此时：系统总债务 = 100k，总抵押品 = 100k。
+        // 抵押率 = 100% < 110%（清算阈值）。受害者现在随时处于可以被动用私刑（清算）的状态！
+    }
+
+    /// 🚨 攻击入口 1：随机 Mint
+    function call_mint(uint256 stbAmount) public {
+        stbAmount = stbAmount % (10000 * 10**18);
+        if (stbAmount < 1 * 10**18) return;
+
+        uint256 requiredUsdc = (stbAmount * 15000 / 10000) / 10**12; 
+        uint256 safeUsdc = requiredUsdc * 110 / 100; 
+
+        usdc.mint(msg.sender, safeUsdc);
+        gov.transfer(msg.sender, stbAmount / 10);
+        vm.deal(msg.sender, 100 ether); 
+
+        vm.startPrank(msg.sender);
+        usdc.approve(address(engine), type(uint256).max);
+        gov.approve(address(engine), type(uint256).max);
+        vm.stopPrank();
+
+        vm.prank(msg.sender);
+        engine.mintSTB(address(usdc), safeUsdc, stbAmount); 
+    }
+
+    /// 🚨 攻击入口 2：随机 Redeem
+    function call_redeem(uint256 stbAmount) public {
+        uint256 balance = stb.balanceOf(msg.sender);
+        if (balance == 0) return;
+        uint256 redeemAmount = stbAmount % balance;
+        if (redeemAmount == 0) return;
+
+        vm.prank(msg.sender);
+        engine.redeemSTB(address(usdc), redeemAmount); 
+    }
+
+    /// 🚨 攻击入口 3：随机清算（这才是真正的战场！）
+    function call_liquidate(uint256 stbAmount) public {
+        stbAmount = stbAmount % (100000 * 10**18);
+        if (stbAmount < 1 * 10**18) return;
+        
+        // 给黑客发点 STB，让他有子弹去清算受害者
+        stb.mint(msg.sender, stbAmount);
+
+        vm.startPrank(msg.sender);
+        stb.approve(address(engine), type(uint256).max);
+        
+        // 靶子：victim
+        // 抵押品：USDC
+        // 金额：随机 stbAmount
+        try engine.liquidate(victim, address(usdc), stbAmount) {
+            // 如果清算成功，啥也不干
+        } catch {
+            // 如果清算失败（因为参数太离谱），不用管，Fuzzer 会继续生成下一个
+        }
+        vm.stopPrank();
+    }
+
+    /// 🛡️ 真正的报警器：系统偿付能力检查（算总账！）
+    function property_solvency() public view returns (bool) {
+        // 1. 获取系统的总债务 (18位精度)
+        uint256 totalDebt = engine.totalStbDebtByCollateral(address(usdc));
+        if (totalDebt == 0) return true;
+
+        // 2. 获取价格 (8位精度)
+        uint256 usdcPrice = oracle.getPrice(address(usdc)); 
+        uint256 stbPrice = oracle.getPrice(address(stb));
+        
+        // 3. 获取系统里的抵押品总余额 (6位精度)
+        uint256 vaultBalance = usdc.balanceOf(address(vault));
+        
+        // 4. 精度统一，换算成美元价值：
+        // 债务价值 (USD)
+        uint256 debtValue = (totalDebt * stbPrice * 1e12) / 1e18;
+        // 抵押品价值 (USD)
+        uint256 collateralValue = (vaultBalance * usdcPrice * 1e12) / 1e6;
+
+        // 底线：抵押品价值必须永远 >= 债务价值！
+        return collateralValue >= debtValue;
+    }
+}

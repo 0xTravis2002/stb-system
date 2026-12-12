@@ -1,0 +1,247 @@
+⇾ Reading the configuration file at: /mnt/c/Users/48749/Desktop/graduation_delivery/系统代码/stablecoin-system/medusa.json
+⇾ Compiling targets with crytic-compile
+⇾ Running command:
+/home/ethereum/.local/bin/crytic-compile . --export-format solc --compile-force-framework foundry --foundry-compile-all
+⇾ Finished compiling targets in 1m21s
+⇾ artifacts: Medusa is running against a new set of build artifacts
+⇾ Using cached Slither results found at slither_results.json
+⇾ Running with a timeout of 60 seconds
+⇾ Setting up test chain
+⇾ Finished setting up test chain
+⇾ Creating corpus...
+⇾ Fuzzing with 10 workers
+⇾ [NOT STARTED] Property Test: MedusaInvariants.property_solvency()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.oracle()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.usdc()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.vault()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.victim()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.call_liquidate(uint256)
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.call_mint(uint256)
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.call_redeem(uint256)
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.engine()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.gov()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.stb()
+⇾ fuzz: elapsed:       0s, calls:          0 (     0/sec), seq/s:      0, branches:    474, corpus:     0, failures: 0/0, gas/s:            0
+⇾ fuzz: elapsed:       3s, calls:      39334 ( 13108/sec), seq/s:    128, branches:   1256, corpus:    20, failures: 0/387, gas/s:   1014340519
+⇾ fuzz: elapsed:       6s, calls:      78517 ( 13059/sec), seq/s:    130, branches:   1256, corpus:    20, failures: 0/780, gas/s:   1005931174
+⇾ [Worker 5] Shrinking call sequence for Property Test: MedusaInvariants.property_solvency() with 80 call(s)
+⇾ fuzz: elapsed:       9s, calls:     118393 ( 13291/sec), seq/s:    132, branches:   1256, corpus:    20, failures: 0/1179, gas/s:   1039180882
+⇾ fuzz: elapsed:      12s, calls:     150425 ( 10674/sec), seq/s:    106, branches:   1256, corpus:    20, failures: 0/1500, gas/s:    823654473
+⇾ fuzz: elapsed:      15s, calls:     183702 ( 11091/sec), seq/s:    110, branches:   1256, corpus:    20, failures: 0/1832, gas/s:    850039300
+⇾ fuzz: elapsed:      18s, calls:     215737 ( 10677/sec), seq/s:    106, branches:   1256, corpus:    20, failures: 0/2152, gas/s:    839046345
+⇾ fuzz: elapsed:      21s, calls:     250067 ( 11440/sec), seq/s:    114, branches:   1256, corpus:    20, failures: 0/2497, gas/s:    895651382
+⇾ [Worker 1] Shrinking call sequence for Property Test: MedusaInvariants.property_solvency() with 99 call(s)
+⇾ fuzz: elapsed:      24s, calls:     286340 ( 12089/sec), seq/s:    120, branches:   1256, corpus:    20, failures: 0/2859, gas/s:    928575769
+⇾ fuzz: elapsed:      27s, calls:     316868 ( 10175/sec), seq/s:    101, branches:   1256, corpus:    20, failures: 0/3165, gas/s:    779952907
+⇾ fuzz: elapsed:      30s, calls:     350676 ( 11268/sec), seq/s:    112, branches:   1256, corpus:    20, failures: 0/3502, gas/s:    877501811
+⇾ [Worker 8] Shrinking call sequence for Property Test: MedusaInvariants.property_solvency() with 96 call(s)
+⇾ fuzz: elapsed:      33s, calls:     379195 (  9504/sec), seq/s:     95, branches:   1256, corpus:    20, failures: 0/3788, gas/s:    729741096
+⇾ fuzz: elapsed:      36s, calls:     406972 (  9258/sec), seq/s:     92, branches:   1256, corpus:    20, failures: 0/4065, gas/s:    720742854
+⇾ fuzz: elapsed:      39s, calls:     435934 (  9651/sec), seq/s:     96, branches:   1256, corpus:    20, failures: 0/4356, gas/s:    759488532
+⇾ [Worker 6] Shrinking call sequence for Property Test: MedusaInvariants.property_solvency() with 98 call(s)
+⇾ fuzz: elapsed:      42s, calls:     461458 (  8507/sec), seq/s:     84, branches:   1256, corpus:    20, failures: 0/4611, gas/s:    661637023
+⇾ fuzz: elapsed:      45s, calls:     486479 (  8338/sec), seq/s:     83, branches:   1256, corpus:    20, failures: 0/4862, gas/s:    652483282
+⇾ fuzz: elapsed:      48s, calls:     509513 (  7677/sec), seq/s:     76, branches:   1256, corpus:    20, failures: 0/5093, gas/s:    598839602
+⇾ [Worker 9] Shrinking call sequence for Property Test: MedusaInvariants.property_solvency() with 94 call(s)
+⇾ fuzz: elapsed:      51s, calls:     531165 (  7217/sec), seq/s:     71, branches:   1256, corpus:    20, failures: 0/5309, gas/s:    557299154
+⇾ [Worker 4] Shrinking call sequence for Property Test: MedusaInvariants.property_solvency() with 100 call(s)
+⇾ fuzz: elapsed:      54s, calls:     549937 (  6256/sec), seq/s:     62, branches:   1256, corpus:    20, failures: 0/5497, gas/s:    492270788
+⇾ fuzz: elapsed:      57s, calls:     564667 (  4909/sec), seq/s:     49, branches:   1256, corpus:    20, failures: 0/5645, gas/s:    382102236
+⇾ [Worker 7] Shrinking call sequence for Property Test: MedusaInvariants.property_solvency() with 97 call(s)
+⇾ [Worker 8] Shrinking complete after 5000 attempts (limit: 5000)
+⇾ [Worker 5] Shrinking complete after 5000 attempts (limit: 5000)
+⇾ [Worker 1] Shrinking complete after 5000 attempts (limit: 5000)
+⇾ [Worker 6] Shrinking complete after 5000 attempts (limit: 5000)
+⇾ [Worker 7] Shrinking complete after 5000 attempts (limit: 5000)
+⇾ [Worker 9] Shrinking complete after 5000 attempts (limit: 5000)
+⇾ [Worker 4] Shrinking complete after 5000 attempts (limit: 5000)
+⇾ Fuzzer stopped, test results follow below ...
+⇾ [PASSED] Assertion Test: MedusaInvariants.call_liquidate(uint256)
+⇾ [PASSED] Assertion Test: MedusaInvariants.call_mint(uint256)
+⇾ [PASSED] Assertion Test: MedusaInvariants.call_redeem(uint256)
+⇾ [PASSED] Assertion Test: MedusaInvariants.engine()
+⇾ [PASSED] Assertion Test: MedusaInvariants.gov()
+⇾ [PASSED] Assertion Test: MedusaInvariants.oracle()
+⇾ [PASSED] Assertion Test: MedusaInvariants.stb()
+⇾ [PASSED] Assertion Test: MedusaInvariants.usdc()
+⇾ [PASSED] Assertion Test: MedusaInvariants.vault()
+⇾ [PASSED] Assertion Test: MedusaInvariants.victim()
+⇾ [FAILED] Property Test: MedusaInvariants.property_solvency()
+Test for method "MedusaInvariants.property_solvency()" failed after the following call sequence:
+[Call Sequence]
+1) MedusaInvariants.call_redeem(uint256)(115792089237316195423570985008687907853269984665640564039457584007913129628936) (block=8, time=106152, gas=12500000, gasprice=1, value=0, sender=0x20000)
+2) MedusaInvariants.call_mint(uint256)(78869161705068861255692047429699353612078856013861313667275597988181498634620) (block=8, time=106152, gas=12500000, gasprice=1, value=0, sender=0x20000)
+3) MedusaInvariants.call_redeem(uint256)(3) (block=10, time=634071, gas=12500000, gasprice=1, value=0, sender=0x20000)
+4) MedusaInvariants.call_mint(uint256)(72759053783280238465988767446122777289140287842022105394272941251605367272600) (block=10, time=634071, gas=12500000, gasprice=1, value=0, sender=0x10000)
+5) MedusaInvariants.call_redeem(uint256)(80564309639400652395297292818762392391372753343471775407795904659802988847138) (block=59470, time=1183506, gas=12500000, gasprice=1, value=0, sender=0x30000)
+6) MedusaInvariants.call_redeem(uint256)(95) (block=118940, time=1327626, gas=12500000, gasprice=1, value=0, sender=0x10000)
+7) MedusaInvariants.call_redeem(uint256)(125) (block=118940, time=1327626, gas=12500000, gasprice=1, value=0, sender=0x30000)
+8) MedusaInvariants.call_redeem(uint256)(3000) (block=142626, time=1683716, gas=12500000, gasprice=1, value=0, sender=0x30000)
+9) MedusaInvariants.call_redeem(uint256)(0) (block=144673, time=1711819, gas=12500000, gasprice=1, value=0, sender=0x20000)
+10) MedusaInvariants.call_mint(uint256)(115792089237316195423570985008687907853269984665640564039457584007913129638888) (block=168494, time=1817086, gas=12500000, gasprice=1, value=0, sender=0x10000)
+11) MedusaInvariants.call_redeem(uint256)(140) (block=168694, time=2067450, gas=12500000, gasprice=1, value=0, sender=0x10000)
+12) MedusaInvariants.call_mint(uint256)(61269459618916281880709658419721303682586783071421131849039626578252797192505) (block=188982, time=2612876, gas=12500000, gasprice=1, value=0, sender=0x20000)
+13) MedusaInvariants.call_redeem(uint256)(44869420832040081001435850357615472862099059770370266175693075540109976412595) (block=188986, time=2612881, gas=12500000, gasprice=1, value=0, sender=0x30000)
+14) MedusaInvariants.call_mint(uint256)(65455746167339623508157329845727031151355151466979769119562911868712168698366) (block=212812, time=2959107, gas=12500000, gasprice=1, value=0, sender=0x20000)
+15) MedusaInvariants.call_redeem(uint256)(11882586694051479880401926343748347192350857173560649376498919967997234645941) (block=213812, time=3111905, gas=12500000, gasprice=1, value=0, sender=0x30000)
+16) MedusaInvariants.call_mint(uint256)(604800000000) (block=234610, time=3338776, gas=12500000, gasprice=1, value=0, sender=0x20000)
+17) MedusaInvariants.call_liquidate(uint256)(54) (block=268450, time=3699336, gas=12500000, gasprice=1, value=0, sender=0x10000)
+18) MedusaInvariants.call_redeem(uint256)(1000700) (block=292277, time=4165659, gas=12500000, gasprice=1, value=0, sender=0x30000)
+19) MedusaInvariants.call_mint(uint256)(31526844713367151277290005389417141398637765096783673791135850370404252495390) (block=316095, time=4651228, gas=12500000, gasprice=1, value=0, sender=0x30000)
+20) MedusaInvariants.call_mint(uint256)(22715564656621286348631149762028445828784723332104452713133019553269836019232) (block=337573, time=4959721, gas=12500000, gasprice=1, value=0, sender=0x20000)
+21) MedusaInvariants.call_liquidate(uint256)(0) (block=337633, time=5438283, gas=12500000, gasprice=1, value=0, sender=0x20000)
+22) MedusaInvariants.call_mint(uint256)(108708629002899127239614620404399965050996460211824349820191356525561723063779) (block=387981, time=5788592, gas=12500000, gasprice=1, value=0, sender=0x10000)
+23) MedusaInvariants.call_mint(uint256)(94577987157211433301640506846291823798258143557908411395692229360302677791662) (block=411849, time=6211334, gas=12500000, gasprice=1, value=0, sender=0x10000)
+24) MedusaInvariants.call_mint(uint256)(115792089237316195423570985008687907853269984665640564038257584007913129639936) (block=451749, time=6572056, gas=12500000, gasprice=1, value=0, sender=0x20000)
+25) MedusaInvariants.call_liquidate(uint256)(3) (block=461749, time=7011649, gas=12500000, gasprice=1, value=0, sender=0x20000)
+26) MedusaInvariants.call_mint(uint256)(103082604986684157462194032562228876173427470293334610028734623122070447926266) (block=462407, time=7012417, gas=12500000, gasprice=1, value=0, sender=0x20000)
+27) MedusaInvariants.call_redeem(uint256)(65) (block=471293, time=7078365, gas=12500000, gasprice=1, value=0, sender=0x30000)
+28) MedusaInvariants.call_mint(uint256)(115792089237316195423570985008687907853269984665561332898861639575780496244736) (block=471473, time=7481696, gas=12500000, gasprice=1, value=0, sender=0x10000)
+29) MedusaInvariants.call_mint(uint256)(75609441644541763818683826619346707773053985506227828136370393326832167602503) (block=471483, time=7996056, gas=12500000, gasprice=1, value=0, sender=0x20000)
+30) MedusaInvariants.call_redeem(uint256)(0) (block=471483, time=7996056, gas=12500000, gasprice=1, value=0, sender=0x10000)
+31) MedusaInvariants.call_mint(uint256)(115792089237316195423570985008687907853269984665640564039457584007913129639696) (block=495359, time=8356675, gas=12500000, gasprice=1, value=0, sender=0x20000)
+32) MedusaInvariants.call_mint(uint256)(1) (block=508245, time=8751874, gas=12500000, gasprice=1, value=0, sender=0x20000)
+33) MedusaInvariants.call_mint(uint256)(115792089237316195423570985008687907853269984665640564039457584007913129639916) (block=534519, time=8905317, gas=12500000, gasprice=1, value=0, sender=0x20000)
+34) MedusaInvariants.call_mint(uint256)(1200) (block=561889, time=9265878, gas=12500000, gasprice=1, value=0, sender=0x10000)
+35) MedusaInvariants.call_mint(uint256)(115792089237316195423570985008687907853269984665640564039457584007913129639935) (block=571782, time=9554071, gas=12500000, gasprice=1, value=0, sender=0x10000)
+36) MedusaInvariants.call_mint(uint256)(115784369764700374343876080276353995326079766666662854668521620168979268764667) (block=571823, time=9669566, gas=12500000, gasprice=1, value=0, sender=0x10000)
+37) MedusaInvariants.call_mint(uint256)(45348625853725055396200109984654057205319950243613294274264202698598426352188) (block=571823, time=9669566, gas=12500000, gasprice=1, value=0, sender=0x30000)
+38) MedusaInvariants.call_redeem(uint256)(68) (block=609629, time=9737290, gas=12500000, gasprice=1, value=0, sender=0x30000)
+39) MedusaInvariants.call_liquidate(uint256)(5) (block=635403, time=10095925, gas=12500000, gasprice=1, value=0, sender=0x20000)
+40) MedusaInvariants.call_redeem(uint256)(0) (block=635544, time=10470736, gas=12500000, gasprice=1, value=0, sender=0x10000)
+41) MedusaInvariants.call_mint(uint256)(44294319079082509250862854618286956164840933979014043631414861666884285770038) (block=635604, time=10471336, gas=12500000, gasprice=1, value=0, sender=0x30000)
+42) MedusaInvariants.call_mint(uint256)(52847740081101234482304881193273110088393185520188255335130418906961197011653) (block=646610, time=10583625, gas=12500000, gasprice=1, value=0, sender=0x10000)
+43) MedusaInvariants.call_mint(uint256)(25) (block=700232, time=10741545, gas=12500000, gasprice=1, value=0, sender=0x10000)
+44) MedusaInvariants.call_mint(uint256)(106565980974821389628066897249807119163436301123562632355733070285144879598905) (block=718350, time=11102134, gas=12500000, gasprice=1, value=0, sender=0x20000)
+[Execution Trace]
+ => [call] MedusaInvariants.call_mint(uint256)(106565980974821389628066897249807119163436301123562632355733070285144879598905) (addr=0xFa0F05A76eBcbf400856cCcCF29FF66d8acC843f, value=0, sender=0x20000)
+         => [call] MockUSDC.mint(address,uint256)(0x20000, 9459565969) (addr=0x80AD0DcD6354c69312970149D632eD10DB51519, value=0, sender=0xFa0F05A76eBcbf400856cCcCF29FF66d8acC843f)
+                 => [event] Transfer(0x0, 0x20000, 9459565969)
+                 => [return ()]
+         => [call] GOV.transfer(address,uint256)(0x20000, 573307028514487959890) (addr=0x7296Fb66eB53496AC6Af71b1DBEfa9A29faFb976, value=0, sender=0xFa0F05A76eBcbf400856cCcCF29FF66d8acC843f)
+                 => [event] Transfer(0xFa0F05A76eBcbf400856cCcCF29FF66d8acC843f, 0x20000, 573307028514487959890)
+                 => [return (true)]
+         => [call] StdCheats.deal(address,uint256)(0x20000, 100000000000000000000) (addr=0x7109709ECfa91a80626fF3989D68f67F5b1DD12D, value=0, sender=0xFa0F05A76eBcbf400856cCcCF29FF66d8acC843f)
+                 => [return ()]
+         => [call] StdCheats.startPrank(address)(0x20000) (addr=0x7109709ECfa91a80626fF3989D68f67F5b1DD12D, value=0, sender=0xFa0F05A76eBcbf400856cCcCF29FF66d8acC843f)
+                 => [return ()]
+         => [call] MockUSDC.approve(address,uint256)(0x7c5DD1030DF7C54640DDF14531203Ad4Da871924, 115792089237316195423570985008687907853269984665640564039457584007913129639935) (addr=0x80AD0DcD6354c69312970149D632eD10DB51519, value=0, sender=0x20000)
+                 => [event] Approval(0x20000, 0x7c5DD1030DF7C54640DDF14531203Ad4Da871924, 115792089237316195423570985008687907853269984665640564039457584007913129639935)
+                 => [return (true)]
+         => [call] GOV.approve(address,uint256)(0x7c5DD1030DF7C54640DDF14531203Ad4Da871924, 115792089237316195423570985008687907853269984665640564039457584007913129639935) (addr=0x7296Fb66eB53496AC6Af71b1DBEfa9A29faFb976, value=0, sender=0x20000)
+                 => [event] Approval(0x20000, 0x7c5DD1030DF7C54640DDF14531203Ad4Da871924, 115792089237316195423570985008687907853269984665640564039457584007913129639935)
+                 => [return (true)]
+         => [call] StdCheats.stopPrank()() (addr=0x7109709ECfa91a80626fF3989D68f67F5b1DD12D, value=0, sender=0xFa0F05A76eBcbf400856cCcCF29FF66d8acC843f)
+                 => [return ()]
+         => [call] StdCheats.prank(address)(0x20000) (addr=0x7109709ECfa91a80626fF3989D68f67F5b1DD12D, value=0, sender=0xFa0F05A76eBcbf400856cCcCF29FF66d8acC843f)
+                 => [return ()]
+         => [call] ProtocolEngine.mintSTB(address,uint256,uint256)(0x80AD0DcD6354c69312970149D632eD10DB51519, 9459565969, 5733070285144879598905) (addr=0x7c5DD1030DF7C54640DDF14531203Ad4Da871924, value=0, sender=0x20000)
+                 => [call] GOV.balanceOf(address)(0x20000) (addr=0x7296Fb66eB53496AC6Af71b1DBEfa9A29faFb976, value=<nil>, sender=0x7c5DD1030DF7C54640DDF14531203Ad4Da871924)
+                         => [return (573307028514487959891)]
+                 => [call] ChainlinkPriceOracle.getPrice(address)(0x235CDC259195fAce62077f648BCFDd51D6E278F4) (addr=0x95d7D06814A82B975B79BAE8d7D4019fc92fB481, value=<nil>, sender=0x7c5DD1030DF7C54640DDF14531203Ad4Da871924)
+                         => [call] MockV3Aggregator.latestRoundData()() (addr=0xaADaAA3f788159cc5831B556ac01D14Ce758d6bf, value=<nil>, sender=0x95d7D06814A82B975B79BAE8d7D4019fc92fB481)
+                                 => [return (1, 100000000, 1, 1, 1)]
+                         => [return (100000000)]
+                 => [call] ChainlinkPriceOracle.getPrice(address)(0x80AD0DcD6354c69312970149D632eD10DB51519) (addr=0x95d7D06814A82B975B79BAE8d7D4019fc92fB481, value=<nil>, sender=0x7c5DD1030DF7C54640DDF14531203Ad4Da871924)
+                         => [call] MockV3Aggregator.latestRoundData()() (addr=0xb833D56CCED92056a93a1b219a3E4c1Ed2Acf4b2, value=<nil>, sender=0x95d7D06814A82B975B79BAE8d7D4019fc92fB481)
+                                 => [return (1, 100000000, 1, 1, 1)]
+                         => [return (100000000)]
+                 => [call] MockUSDC.decimals()() (addr=0x80AD0DcD6354c69312970149D632eD10DB51519, value=<nil>, sender=0x7c5DD1030DF7C54640DDF14531203Ad4Da871924)
+                         => [return (6)]
+                 => [call] CollateralVault.getUserCollateralBalance(address,address)(0x20000, 0x80AD0DcD6354c69312970149D632eD10DB51519) (addr=0x71C1183d290285eB6FC729214268D736D01B329A, value=<nil>, sender=0x7c5DD1030DF7C54640DDF14531203Ad4Da871924)
+                         => [return (14344367803)]
+                 => [call] GOV.transferFrom(address,address,uint256)(0x20000, 0x7c5DD1030DF7C54640DDF14531203Ad4Da871924, 573307028514487959890) (addr=0x7296Fb66eB53496AC6Af71b1DBEfa9A29faFb976, value=0, sender=0x7c5DD1030DF7C54640DDF14531203Ad4Da871924)
+                         => [event] Transfer(0x20000, 0x7c5DD1030DF7C54640DDF14531203Ad4Da871924, 573307028514487959890)
+                         => [return (true)]
+                 => [call] STB.mint(address,uint256)(0x20000, 5715871074289444960109) (addr=0x235CDC259195fAce62077f648BCFDd51D6E278F4, value=0, sender=0x7c5DD1030DF7C54640DDF14531203Ad4Da871924)
+                         => [event] Transfer(0x0, 0x20000, 5715871074289444960109)
+                         => [return ()]
+                 => [call] STB.mint(address,uint256)(0xFa0F05A76eBcbf400856cCcCF29FF66d8acC843f, 13759368684347711036) (addr=0x235CDC259195fAce62077f648BCFDd51D6E278F4, value=0, sender=0x7c5DD1030DF7C54640DDF14531203Ad4Da871924)
+                         => [event] Transfer(0x0, 0xFa0F05A76eBcbf400856cCcCF29FF66d8acC843f, 13759368684347711036)
+                         => [return ()]
+                 => [call] STB.mint(address,uint256)(0xFa0F05A76eBcbf400856cCcCF29FF66d8acC843f, 3439842171086927760) (addr=0x235CDC259195fAce62077f648BCFDd51D6E278F4, value=0, sender=0x7c5DD1030DF7C54640DDF14531203Ad4Da871924)
+                         => [event] Transfer(0x0, 0xFa0F05A76eBcbf400856cCcCF29FF66d8acC843f, 3439842171086927760)
+                         => [return ()]
+                 => [event] STBMinted(0x20000, 5733070285144879598905, 8599605427, 573307028514487959890, 0x80AD0DcD6354c69312970149D632eD10DB51519)
+                 => [return ()]
+         => [return ()]
+
+[Property Test Execution Trace]
+[Execution Trace]
+ => [call] MedusaInvariants.property_solvency()() (addr=0xFa0F05A76eBcbf400856cCcCF29FF66d8acC843f, value=0, sender=0x10000)
+         => [call] ProtocolEngine.totalStbDebtByCollateral(address)(0x80AD0DcD6354c69312970149D632eD10DB51519) (addr=0x7c5DD1030DF7C54640DDF14531203Ad4Da871924, value=<nil>, sender=0xFa0F05A76eBcbf400856cCcCF29FF66d8acC843f)
+                 => [return (235016016437245817221209)]
+         => [call] ChainlinkPriceOracle.getPrice(address)(0x80AD0DcD6354c69312970149D632eD10DB51519) (addr=0x95d7D06814A82B975B79BAE8d7D4019fc92fB481, value=<nil>, sender=0xFa0F05A76eBcbf400856cCcCF29FF66d8acC843f)
+                 => [call] MockV3Aggregator.latestRoundData()() (addr=0xb833D56CCED92056a93a1b219a3E4c1Ed2Acf4b2, value=<nil>, sender=0x95d7D06814A82B975B79BAE8d7D4019fc92fB481)
+                         => [return (1, 100000000, 1, 1, 1)]
+                 => [return (100000000)]
+         => [call] ChainlinkPriceOracle.getPrice(address)(0x235CDC259195fAce62077f648BCFDd51D6E278F4) (addr=0x95d7D06814A82B975B79BAE8d7D4019fc92fB481, value=<nil>, sender=0xFa0F05A76eBcbf400856cCcCF29FF66d8acC843f)
+                 => [call] MockV3Aggregator.latestRoundData()() (addr=0xaADaAA3f788159cc5831B556ac01D14Ce758d6bf, value=<nil>, sender=0x95d7D06814A82B975B79BAE8d7D4019fc92fB481)
+                         => [return (1, 100000000, 1, 1, 1)]
+                 => [return (100000000)]
+         => [call] MockUSDC.balanceOf(address)(0x71C1183d290285eB6FC729214268D736D01B329A) (addr=0x80AD0DcD6354c69312970149D632eD10DB51519, value=<nil>, sender=0xFa0F05A76eBcbf400856cCcCF29FF66d8acC843f)
+                 => [return (234927047861)]
+         => [return (false)]
+
+⇾ Test summary: 10 test(s) passed, 1 test(s) failed
+⇾ html report(s) saved to: crytic-export/coverage/coverage_report.html
+⇾ lcov report(s) saved to: crytic-export/coverage/lcov.info
+修复后第二次medusa模糊测试
+⇾ Reading the configuration file at: /mnt/c/Users/48749/Desktop/graduation_delivery/系统代码/stablecoin-system/medusa.json
+⇾ Compiling targets with crytic-compile
+⇾ Running command:
+/home/ethereum/.local/bin/crytic-compile . --export-format solc --compile-force-framework foundry --foundry-compile-all
+⇾ Finished compiling targets in 1m18s
+⇾ artifacts: Medusa is running against a new set of build artifacts
+⇾ Using cached Slither results found at slither_results.json
+⇾ Running with a timeout of 60 seconds
+⇾ Setting up test chain
+⇾ Finished setting up test chain
+⇾ Creating corpus...
+⇾ Fuzzing with 10 workers
+⇾ [NOT STARTED] Property Test: MedusaInvariants.property_solvency()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.call_liquidate(uint256)
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.call_redeem(uint256)
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.engine()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.stb()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.usdc()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.vault()
+⇾ fuzz: elapsed:       0s, calls:          0 (     0/sec), seq/s:      0, branches:    474, corpus:     0, failures: 0/0, gas/s:            0
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.victim()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.call_mint(uint256)
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.gov()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.oracle()
+⇾ fuzz: elapsed:       3s, calls:      44541 ( 14846/sec), seq/s:    146, branches:   1259, corpus:    18, failures: 0/440, gas/s:   1189859443
+⇾ fuzz: elapsed:       6s, calls:      89718 ( 15058/sec), seq/s:    150, branches:   1259, corpus:    18, failures: 0/891, gas/s:   1203968339
+⇾ fuzz: elapsed:       9s, calls:     135012 ( 15088/sec), seq/s:    151, branches:   1259, corpus:    18, failures: 0/1347, gas/s:   1199244450
+⇾ fuzz: elapsed:      12s, calls:     179686 ( 14889/sec), seq/s:    148, branches:   1259, corpus:    18, failures: 0/1792, gas/s:   1199845274
+⇾ fuzz: elapsed:      15s, calls:     224978 ( 15096/sec), seq/s:    150, branches:   1259, corpus:    18, failures: 0/2243, gas/s:   1204645589
+⇾ fuzz: elapsed:      18s, calls:     270288 ( 15102/sec), seq/s:    151, branches:   1259, corpus:    18, failures: 0/2697, gas/s:   1198654809
+⇾ fuzz: elapsed:      21s, calls:     315454 ( 15054/sec), seq/s:    150, branches:   1259, corpus:    18, failures: 0/3150, gas/s:   1199777533
+⇾ fuzz: elapsed:      24s, calls:     360495 ( 15013/sec), seq/s:    150, branches:   1259, corpus:    18, failures: 0/3601, gas/s:   1192547689
+⇾ fuzz: elapsed:      27s, calls:     405742 ( 15081/sec), seq/s:    150, branches:   1259, corpus:    18, failures: 0/4052, gas/s:   1191952320
+⇾ fuzz: elapsed:      30s, calls:     451117 ( 15124/sec), seq/s:    151, branches:   1259, corpus:    18, failures: 0/4506, gas/s:   1183214882
+⇾ fuzz: elapsed:      33s, calls:     496191 ( 15020/sec), seq/s:    149, branches:   1259, corpus:    18, failures: 0/4956, gas/s:   1195007410
+⇾ fuzz: elapsed:      36s, calls:     541248 ( 15018/sec), seq/s:    150, branches:   1259, corpus:    18, failures: 0/5408, gas/s:   1188529623
+⇾ fuzz: elapsed:      39s, calls:     585640 ( 14797/sec), seq/s:    147, branches:   1259, corpus:    18, failures: 0/5850, gas/s:   1173352314
+⇾ fuzz: elapsed:      42s, calls:     630478 ( 14942/sec), seq/s:    149, branches:   1259, corpus:    18, failures: 0/6298, gas/s:   1176618483
+⇾ fuzz: elapsed:      45s, calls:     675605 ( 15038/sec), seq/s:    151, branches:   1259, corpus:    18, failures: 0/6753, gas/s:   1193525470
+⇾ fuzz: elapsed:      48s, calls:     720399 ( 14930/sec), seq/s:    148, branches:   1259, corpus:    18, failures: 0/7199, gas/s:   1176596898
+⇾ fuzz: elapsed:      51s, calls:     765988 ( 15195/sec), seq/s:    151, branches:   1259, corpus:    18, failures: 0/7654, gas/s:   1189269361
+⇾ fuzz: elapsed:      54s, calls:     811287 ( 15099/sec), seq/s:    151, branches:   1259, corpus:    18, failures: 0/8108, gas/s:   1185908350
+⇾ fuzz: elapsed:      57s, calls:     856778 ( 15162/sec), seq/s:    151, branches:   1259, corpus:    18, failures: 0/8563, gas/s:   1195680367
+⇾ Fuzzer stopped, test results follow below ...
+⇾ [PASSED] Assertion Test: MedusaInvariants.call_liquidate(uint256)
+⇾ [PASSED] Assertion Test: MedusaInvariants.call_mint(uint256)
+⇾ [PASSED] Assertion Test: MedusaInvariants.call_redeem(uint256)
+⇾ [PASSED] Assertion Test: MedusaInvariants.engine()
+⇾ [PASSED] Assertion Test: MedusaInvariants.gov()
+⇾ [PASSED] Assertion Test: MedusaInvariants.oracle()
+⇾ [PASSED] Assertion Test: MedusaInvariants.stb()
+⇾ [PASSED] Assertion Test: MedusaInvariants.usdc()
+⇾ [PASSED] Assertion Test: MedusaInvariants.vault()
+⇾ [PASSED] Assertion Test: MedusaInvariants.victim()
+⇾ [PASSED] Property Test: MedusaInvariants.property_solvency()
+⇾ Test summary: 11 test(s) passed, 0 test(s) failed
+⇾ html report(s) saved to: crytic-export/coverage/coverage_report.html
+⇾ lcov report(s) saved to: crytic-export/coverage/lcov.info

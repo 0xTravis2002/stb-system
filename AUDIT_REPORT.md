@@ -2,7 +2,7 @@
 
 > **审计对象**：STB 超额抵押稳定币系统（Solidity 智能合约，共 17 个业务合约 + mock）
 > **审计时间**：2026-12
-> **审计方法**：人工代码审计 + Slither 静态分析
+> **审计方法**：人工代码审计 + Slither 静态分析 + Medusa 不变量模糊测试
 > **部署网络**：Ethereum Sepolia（测试网）
 > **Solidity 版本**：^0.8.20（部分合约 ^0.8.19）
 
@@ -18,7 +18,7 @@
 - **奖励**：LiquidityMining、GOVAirdrop、GOVRewardDistributor
 - **交易**：SwapRouter（封装 Uniswap V3）
 
-**总体结论**：合约整体质量良好——正确使用 OpenZeppelin 库、SafeERC20、ReentrancyGuard，未发现可直接盗取资金的严重漏洞（如重入攻击、整数溢出、权限绕过）。主要问题是**经济/逻辑层面的 bug**（已修复）和若干**低危的安全加固项**（待修复）。
+**总体结论**：合约整体质量良好——正确使用 OpenZeppelin 库、SafeERC20、ReentrancyGuard，未发现重入攻击、整数溢出、权限绕过等漏洞。经人工审计 + Slither 静态分析 + **Medusa 不变量模糊测试**，发现并修复了 **2 个高危经济逻辑漏洞**（铸币费债务错配、铸币抵押品复用导致资不抵债）、1 个中危问题（DID 倍率初始化不全），以及若干**低危安全加固项**（待修复）。
 
 ---
 
@@ -26,8 +26,9 @@
 
 1. **人工代码审计**：逐合约阅读核心逻辑（资金流转、权限控制、经济模型），重点检查铸币/赎回/清算的经济正确性、权限边界、边界条件。
 2. **Slither 静态分析**：使用 Slither（61 个合约、102 个检测器）扫描，共 357 个结果，全部为 INFO 级别（无 HIGH/MEDIUM）。
+3. **Medusa 不变量模糊测试**：对铸币/赎回/清算入口进行模糊测试，校验「系统偿付能力」不变量（总债务价值 ≤ 总抵押品价值），发现 H-2 抵押品复用漏洞。修复后以覆盖全部业务合约（core/governance/DID/rewards/staking）的全面 harness 复测：**约 250 万次调用、5 分钟，37 项测试全过（含 5 项不变量），`property_solvency` 复测 PASS**。
 
-> ⚠️ 重要：Slither **未发现**本报告中的高危/中危问题（铸币费债务错配、DID 倍率初始化不全）——因为它们是**经济逻辑 bug**，不属于静态分析检测的模式。这印证了"**静态工具 + 人工审计必须结合**"的原则。
+> ⚠️ 重要：Slither **未发现**本报告中的高危/中危问题（铸币费债务错配、DID 倍率初始化不全、抵押品复用）——因为它们是**经济逻辑 bug**，不属于静态分析检测的模式。H-2 由 **Medusa 模糊测试**捕获。这印证了"**静态工具 + 模糊测试 + 人工审计必须结合**"的原则。
 
 ---
 
@@ -35,7 +36,7 @@
 
 | 严重程度 | 数量 | 状态 |
 |---|---|---|
-| 高危 | 1 | ✅ 已修复 |
+| 高危 | 2 | ✅ 已修复（H-2 待重新部署） |
 | 中危 | 1 | ✅ 已修复 |
 | 低危 | 3 | ⚠️ 待修复 |
 | 建议 | 5 | ⚠️ 可选 |
@@ -64,6 +65,50 @@ userDebt[msg.sender] += stbAmount;      // ❌ 债务记成 100%
 **影响**：用户铸 100 STB 只收到 99.7，却欠 100。赎回时 `require(balanceOf >= stbAmount)` 永远差 0.3%，**无法全额赎回**，且这 0.3% 对应的抵押品永久锁死在金库。
 
 **修复**：`userDebt[msg.sender] += stbToMint`（债务按实际收到的 STB 记），`totalStbDebtByCollateral` 同步修改。
+
+---
+
+#### H-2 铸币抵押品复用：可无限增发无抵押 STB，导致资不抵债
+
+- **位置**：`contracts/core/ProtocolEngine.sol` — `mintSTB()`
+- **状态**：✅ 已修复（代码），⏳ 待重新部署；**Medusa V3 全面模糊测试 37/37 通过，`property_solvency` 复测 PASS**
+- **发现方式**：Medusa 不变量模糊测试（`property_solvency` 偿付能力不变量被打破）
+
+**描述**：`mintSTB` 计算 `requiredCollateral` 时只按**本次** `stbAmount` 的 150% 计算，且复用用户金库中已有的抵押品——但没有把**已有债务**计入总抵押要求。
+
+```solidity
+uint256 existingBalance = vault.getUserCollateralBalance(msg.sender, collateralToken);
+if (existingBalance >= requiredCollateral) {
+    // Already enough in vault, no transfer needed   // ❌ 忽略已有债务
+} else {
+    uint256 shortfall = requiredCollateral - existingBalance;
+    ...
+}
+```
+
+**攻击路径**（两笔即可资不抵债）：
+
+1. 抵押 `1.5 × S₁` USDC，mint `S₁` STB → 债务 `0.997 S₁`，金库 `1.5 S₁`
+2. 再 mint `S₂ = S₁`：`existingBalance (1.5 S₁) >= requiredCollateral (1.5 S₂)`，**不追加任何抵押品**，但债务又增加 `0.997 S₂`
+
+结果：总债务 `≈ 1.99 S₁`，总抵押品仍是 `1.5 S₁` → **75% 抵押率，直接资不抵债**。攻击者可将增发的 STB 卖掉换成 USDC 离场，金库无法覆盖流通中的 STB。
+
+**Medusa 复现**：模糊测试使 `totalStbDebtByCollateral[USDC]`（235,016 STB）超过金库 USDC 余额（234,927 USDC），偿付能力不变量 `collateralValue >= debtValue` 被打破。
+
+**修复**：抵押品要求改为覆盖「mint 后的总债务」（`userDebt + stbAmount`），并只从用户钱包划走缺口：
+
+```solidity
+uint256 totalDebtAfterMint = userDebt[msg.sender] + stbAmount;
+(uint256 totalRequiredCollateral, ) = calculateMintAmountsForUser(
+    msg.sender, collateralToken, totalDebtAfterMint
+);
+uint256 existingBalance = vault.getUserCollateralBalance(msg.sender, collateralToken);
+uint256 collateralShortfall = totalRequiredCollateral > existingBalance
+    ? totalRequiredCollateral - existingBalance : 0;
+require(collateralAmount >= collateralShortfall, "ProtocolEngine: insufficient collateral");
+```
+
+修复后每笔 mint 都保证「总抵押 ≥ 150% × 总净债务」，并新增回归测试 `Should require additional collateral when minting against existing debt`。
 
 ---
 
@@ -139,7 +184,7 @@ swapRouter.call{value: ethToSeize}(
 | S-2 | 缺事件 | `ProtocolEngine.setGovernor`、`DIDRegistry.setProtocolEngine` | 关键状态变更无事件，链上可追溯性差 |
 | S-3 | 未继承接口 | `GOVStaking`、`DIDRegistry`、`GOVRewardDistributor` | 接口已定义但未显式 `is IXXX` 声明 |
 | S-4 | 可改 `immutable` | 各合约的 token/oracle/vault 地址 | 省 gas + 部署后不可改（安全加固） |
-| S-5 | 缺少不变量测试 | `test/` | 当前为单测，建议补 fuzz / invariant 测试 |
+| S-5 | 不变量测试已补充 | `contracts/MedusaInvariants.sol` + `test/` | 已用 Medusa 全面模糊测试覆盖全部业务合约（37 项测试含 5 项不变量，全过），并补充回归单测；建议后续纳入 CI 持续运行 |
 
 ---
 

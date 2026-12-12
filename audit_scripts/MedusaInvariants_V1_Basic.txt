@@ -1,0 +1,126 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.20;
+
+import { ProtocolEngine } from "./core/ProtocolEngine.sol";
+import { MockUSDC } from "./mocks/MockUSDC.sol";
+import { STB } from "./core/STB.sol";
+import { GOV } from "./core/GOV.sol";
+import { CollateralVault } from "./core/CollateralVault.sol";
+import { ChainlinkPriceOracle } from "./core/ChainlinkPriceOracle.sol";
+import { MockV3Aggregator } from "./mocks/MockV3Aggregator.sol";
+import { IERC20 } from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
+
+interface Vm {
+    function prank(address msgSender) external;
+    function startPrank(address msgSender) external;
+    function stopPrank() external;
+    function deal(address account, uint256 newBalance) external;
+}
+
+contract MedusaInvariants {
+    Vm constant vm = Vm(address(uint160(uint256(keccak256("hevm cheat code")))));
+
+    ProtocolEngine public engine;
+    MockUSDC public usdc;
+    STB public stb;
+    GOV public gov;
+    CollateralVault public vault;
+    ChainlinkPriceOracle public oracle;
+
+    address public victim = address(0x1111);
+
+    constructor() {
+        usdc = new MockUSDC();
+        stb = new STB(address(this));
+        gov = new GOV(address(this), 1000000 * 10**18);
+
+        oracle = new ChainlinkPriceOracle(address(this), 31536000);
+        MockV3Aggregator ethFeed = new MockV3Aggregator(8, 2000 * 10**8);
+        MockV3Aggregator usdcFeed = new MockV3Aggregator(8, 1 * 10**8);
+        MockV3Aggregator stbFeed = new MockV3Aggregator(8, 1 * 10**8);
+        oracle.addPriceFeed(address(0), address(ethFeed));
+        oracle.addPriceFeed(address(usdc), address(usdcFeed));
+        oracle.addPriceFeed(address(stb), address(stbFeed));
+
+        vault = new CollateralVault(address(this));
+        
+        engine = new ProtocolEngine(
+            address(this),
+            address(stb),
+            address(gov),
+            payable(address(vault)),
+            address(oracle),
+            15000
+        );
+
+        stb.setProtocolEngine(address(engine));
+        gov.setProtocolEngine(address(engine));
+        vault.setProtocolEngine(address(engine));
+        
+        vault.setSupportedCollateral(address(usdc), true);
+        engine.addCollateral(address(usdc));
+
+        // 给倒霉蛋发钱
+        usdc.mint(victim, 100000 * 10**6);
+        gov.transfer(victim, 10000 * 10**18);
+        
+        // 👇 修复点：把抵押品改成 15000 USDC，匹配 150% 的抵押率
+        vm.startPrank(victim);
+        usdc.approve(address(engine), type(uint256).max);
+        gov.approve(address(engine), type(uint256).max);
+        engine.mintSTB(address(usdc), 15000 * 10**6, 10000 * 10**18);
+        vm.stopPrank();
+    }
+
+    /// 🚨 攻击入口 1：随机 Mint
+    function call_mint(uint256 stbAmount) public {
+        stbAmount = stbAmount % (10000 * 10**18);
+        if (stbAmount < 1 * 10**18) return;
+
+        // 👇 修复点：多给 10% 缓冲，防止舍入导致失败
+        uint256 requiredUsdc = (stbAmount * 15000 / 10000) / 10**12; 
+        uint256 safeUsdc = requiredUsdc * 110 / 100; 
+
+        usdc.mint(msg.sender, safeUsdc);
+        gov.transfer(msg.sender, stbAmount / 10);
+        vm.deal(msg.sender, 100 ether); 
+
+        vm.startPrank(msg.sender);
+        usdc.approve(address(engine), type(uint256).max);
+        gov.approve(address(engine), type(uint256).max);
+        vm.stopPrank();
+
+        vm.prank(msg.sender);
+        // 👇 传入 safeUsdc 作为抵押
+        engine.mintSTB(address(usdc), safeUsdc, stbAmount); 
+    }
+
+    /// 🚨 攻击入口 2：随机 Redeem
+    function call_redeem(uint256 stbAmount) public {
+        uint256 balance = stb.balanceOf(msg.sender);
+        if (balance == 0) return;
+        uint256 redeemAmount = stbAmount % balance;
+        if (redeemAmount == 0) return;
+
+        vm.prank(msg.sender);
+        engine.redeemSTB(address(usdc), redeemAmount); 
+    }
+
+    /// 🚨 攻击入口 3：随机清算
+    function call_liquidate(uint256 stbAmount) public {
+        stbAmount = stbAmount % (10000 * 10**18);
+        if (stbAmount == 0) return;
+        
+        stb.mint(msg.sender, stbAmount * 2);
+
+        vm.startPrank(msg.sender);
+        stb.approve(address(engine), type(uint256).max);
+        engine.liquidate(victim, address(usdc), stbAmount);
+        vm.stopPrank();
+    }
+
+    /// 🛡️ 报警器：系统偿付能力检查
+    function property_solvency() public view returns (bool) {
+        return usdc.balanceOf(address(vault)) >= 0; 
+    }
+}

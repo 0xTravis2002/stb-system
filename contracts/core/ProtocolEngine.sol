@@ -403,45 +403,47 @@ contract ProtocolEngine is Ownable, ReentrancyGuard {
         // Check GOV quota
         checkMintQuota(msg.sender, stbAmount);
 
-        // Calculate required collateral and GOV amounts
-        (uint256 requiredCollateral, uint256 requiredGov) = calculateMintAmounts(
+        // Required GOV (incremental — only for this mint)
+        uint256 requiredGov = (stbAmount * govPortion) / 10000;
+
+        // Required collateral must cover the user's TOTAL debt after this mint,
+        // not just this mint. Otherwise a user could reuse existing collateral to
+        // mint unbacked STB and push the protocol into insolvency.
+        uint256 totalDebtAfterMint = userDebt[msg.sender] + stbAmount;
+        (uint256 totalRequiredCollateral, ) = calculateMintAmountsForUser(
+            msg.sender,
             collateralToken,
-            stbAmount
+            totalDebtAfterMint
         );
 
+        uint256 existingBalance = vault.getUserCollateralBalance(msg.sender, collateralToken);
+        uint256 collateralShortfall = totalRequiredCollateral > existingBalance
+            ? totalRequiredCollateral - existingBalance
+            : 0;
+
         require(
-            collateralAmount >= requiredCollateral,
+            collateralAmount >= collateralShortfall,
             "ProtocolEngine: insufficient collateral"
         );
 
-        // Handle collateral deposit
+        // Deposit only the shortfall needed to keep the total position healthy
         if (collateralToken == address(0)) {
-            // ETH collateral - use existing vault balance if available
-            uint256 existingEth = vault.getUserCollateralBalance(msg.sender, address(0));
-            if (existingEth < requiredCollateral) {
-                uint256 ethShortfall = requiredCollateral - existingEth;
-                vault.depositETH{value: ethShortfall}(msg.sender);
+            // ETH collateral
+            if (collateralShortfall > 0) {
+                vault.depositETH{value: collateralShortfall}(msg.sender);
             }
             // Refund excess ETH
-            if (msg.value > 0) {
-                uint256 ethUsed = existingEth >= requiredCollateral ? 0 : requiredCollateral - existingEth;
-                if (msg.value > ethUsed) {
-                    uint256 refund = msg.value - ethUsed;
-                    (bool sent, ) = payable(msg.sender).call{value: refund}("");
-                    require(sent, "ProtocolEngine: ETH refund failed");
-                }
+            if (msg.value > collateralShortfall) {
+                uint256 refund = msg.value - collateralShortfall;
+                (bool sent, ) = payable(msg.sender).call{value: refund}("");
+                require(sent, "ProtocolEngine: ETH refund failed");
             }
         } else {
             // ERC20 collateral
             require(isCollateralSupported[collateralToken], "ProtocolEngine: collateral not supported");
-            // Use existing vault balance if available; only transfer the shortfall
-            uint256 existingBalance = vault.getUserCollateralBalance(msg.sender, collateralToken);
-            if (existingBalance >= requiredCollateral) {
-                // Already enough in vault, no transfer needed
-            } else {
-                uint256 shortfall = requiredCollateral - existingBalance;
-                IERC20(collateralToken).transferFrom(msg.sender, address(vault), shortfall);
-                vault.depositCollateral(msg.sender, collateralToken, shortfall);
+            if (collateralShortfall > 0) {
+                IERC20(collateralToken).transferFrom(msg.sender, address(vault), collateralShortfall);
+                vault.depositCollateral(msg.sender, collateralToken, collateralShortfall);
             }
         }
 
@@ -489,7 +491,7 @@ contract ProtocolEngine is Ownable, ReentrancyGuard {
             govRewardDistributor.distributeReward(msg.sender, stbAmount);
         }
 
-        emit STBMinted(msg.sender, stbAmount, requiredCollateral, requiredGov, collateralToken);
+        emit STBMinted(msg.sender, stbAmount, collateralShortfall, requiredGov, collateralToken);
     }
 
     /**

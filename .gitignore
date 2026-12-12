@@ -108,3 +108,10 @@ temp/
 *.db
 *.sqlite
 *.sqlite3
+
+# Fuzzing / static-analysis artifacts (generated, not source)
+out/
+crytic-export/
+.medusa-artifact-hash
+slither_results.json
+audit_scripts/*.html

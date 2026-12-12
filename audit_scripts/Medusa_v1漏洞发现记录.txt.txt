@@ -1,0 +1,58 @@
+⇾ Reading the configuration file at: /mnt/c/Users/48749/Desktop/graduation_delivery/系统代码/stablecoin-system/medusa.json
+⇾ Compiling targets with crytic-compile
+⇾ Running command:
+/home/ethereum/.local/bin/crytic-compile . --export-format solc --compile-force-framework foundry --foundry-compile-all
+⇾ Finished compiling targets in 1m17s
+⇾ artifacts: Medusa is running against a new set of build artifacts
+⇾ Using cached Slither results found at slither_results.json
+⇾ Running with a timeout of 60 seconds
+⇾ Setting up test chain
+⇾ Finished setting up test chain
+⇾ Creating corpus...
+⇾ Fuzzing with 10 workers
+⇾ [NOT STARTED] Property Test: MedusaInvariants.property_solvency()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.usdc()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.vault()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.victim()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.call_mint(uint256)
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.call_redeem(uint256)
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.gov()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.oracle()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.call_liquidate(uint256)
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.engine()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.stb()
+⇾ fuzz: elapsed:       0s, calls:          0 (     0/sec), seq/s:      0, branches:    845, corpus:     0, failures: 0/0, gas/s:            0
+⇾ fuzz: elapsed:       3s, calls:      53968 ( 17988/sec), seq/s:    178, branches:   1271, corpus:    19, failures: 0/535, gas/s:   1394784704
+⇾ fuzz: elapsed:       6s, calls:     114261 ( 20095/sec), seq/s:    201, branches:   1271, corpus:    19, failures: 0/1139, gas/s:   1541630225
+⇾ fuzz: elapsed:       9s, calls:     173604 ( 19770/sec), seq/s:    197, branches:   1271, corpus:    19, failures: 0/1731, gas/s:   1521682902
+⇾ fuzz: elapsed:      12s, calls:     232998 ( 19794/sec), seq/s:    197, branches:   1271, corpus:    19, failures: 0/2325, gas/s:   1515897045
+⇾ fuzz: elapsed:      15s, calls:     295193 ( 20730/sec), seq/s:    207, branches:   1271, corpus:    19, failures: 0/2947, gas/s:   1592582834
+⇾ fuzz: elapsed:      18s, calls:     353020 ( 19272/sec), seq/s:    192, branches:   1271, corpus:    19, failures: 0/3525, gas/s:   1484575553
+⇾ fuzz: elapsed:      21s, calls:     415264 ( 20747/sec), seq/s:    207, branches:   1271, corpus:    19, failures: 0/4149, gas/s:   1589138359
+⇾ fuzz: elapsed:      24s, calls:     474918 ( 19883/sec), seq/s:    198, branches:   1271, corpus:    19, failures: 0/4744, gas/s:   1510803965
+⇾ fuzz: elapsed:      27s, calls:     533590 ( 19554/sec), seq/s:    195, branches:   1271, corpus:    19, failures: 0/5331, gas/s:   1503937573
+⇾ fuzz: elapsed:      30s, calls:     595860 ( 20754/sec), seq/s:    207, branches:   1271, corpus:    19, failures: 0/5953, gas/s:   1598239333
+⇾ fuzz: elapsed:      33s, calls:     654546 ( 19561/sec), seq/s:    195, branches:   1271, corpus:    19, failures: 0/6539, gas/s:   1495878330
+⇾ fuzz: elapsed:      36s, calls:     716822 ( 20746/sec), seq/s:    207, branches:   1271, corpus:    19, failures: 0/7162, gas/s:   1592848256
+⇾ fuzz: elapsed:      39s, calls:     773955 ( 19043/sec), seq/s:    190, branches:   1271, corpus:    19, failures: 0/7734, gas/s:   1480202009
+⇾ fuzz: elapsed:      42s, calls:     831975 ( 19339/sec), seq/s:    193, branches:   1271, corpus:    19, failures: 0/8314, gas/s:   1507565838
+⇾ fuzz: elapsed:      45s, calls:     894521 ( 20845/sec), seq/s:    208, branches:   1271, corpus:    19, failures: 0/8940, gas/s:   1600423943
+⇾ fuzz: elapsed:      48s, calls:     952181 ( 19218/sec), seq/s:    192, branches:   1271, corpus:    19, failures: 0/9517, gas/s:   1488409465
+⇾ fuzz: elapsed:      51s, calls:    1013341 ( 20385/sec), seq/s:    203, branches:   1271, corpus:    19, failures: 0/10129, gas/s:   1576242848
+⇾ fuzz: elapsed:      54s, calls:    1071159 ( 19272/sec), seq/s:    192, branches:   1271, corpus:    19, failures: 0/10707, gas/s:   1484420700
+⇾ fuzz: elapsed:      57s, calls:    1129486 ( 19439/sec), seq/s:    194, branches:   1271, corpus:    19, failures: 0/11290, gas/s:   1489391215
+⇾ Fuzzer stopped, test results follow below ...
+⇾ [PASSED] Assertion Test: MedusaInvariants.call_liquidate(uint256)
+⇾ [PASSED] Assertion Test: MedusaInvariants.call_mint(uint256)
+⇾ [PASSED] Assertion Test: MedusaInvariants.call_redeem(uint256)
+⇾ [PASSED] Assertion Test: MedusaInvariants.engine()
+⇾ [PASSED] Assertion Test: MedusaInvariants.gov()
+⇾ [PASSED] Assertion Test: MedusaInvariants.oracle()
+⇾ [PASSED] Assertion Test: MedusaInvariants.stb()
+⇾ [PASSED] Assertion Test: MedusaInvariants.usdc()
+⇾ [PASSED] Assertion Test: MedusaInvariants.vault()
+⇾ [PASSED] Assertion Test: MedusaInvariants.victim()
+⇾ [PASSED] Property Test: MedusaInvariants.property_solvency()
+⇾ Test summary: 11 test(s) passed, 0 test(s) failed
+⇾ html report(s) saved to: crytic-export/coverage/coverage_report.html
+⇾ lcov report(s) saved to: crytic-export/coverage/lcov.info

@@ -1,0 +1,190 @@
+⇾ Reading the configuration file at: /mnt/c/Users/48749/Desktop/graduation_delivery/系统代码/stablecoin-system/medusa.json
+⇾ Compiling targets with crytic-compile
+⇾ Running command:
+/home/ethereum/.local/bin/crytic-compile . --export-format solc --compile-force-framework foundry --foundry-compile-all
+⇾ Finished compiling targets in 1m56s
+⇾ artifacts: Medusa is running against a new set of build artifacts
+⇾ Using cached Slither results found at slither_results.json
+⇾ Running with a timeout of 300 seconds
+⇾ Setting up test chain
+⇾ Finished setting up test chain
+⇾ Creating corpus...
+⇾ Fuzzing with 10 workers
+⇾ [NOT STARTED] Property Test: MedusaInvariants.property_did_accounting()
+⇾ [NOT STARTED] Property Test: MedusaInvariants.property_airdrop_accounting()
+⇾ [NOT STARTED] Property Test: MedusaInvariants.property_solvency()
+⇾ [NOT STARTED] Property Test: MedusaInvariants.property_staking_accounting()
+⇾ [NOT STARTED] Property Test: MedusaInvariants.property_vault_backed()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.call_lm_stake(uint256)
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.governor()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.call_did_register(uint256)
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.call_liquidate(uint256)
+⇾ fuzz: elapsed:       0s, calls:          0 (     0/sec), seq/s:      0, branches:   1448, corpus:     0, failures: 0/0, gas/s:            0
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.call_mint(uint256)
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.call_stake_claim(uint256)
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.call_did_transfer(uint256)
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.call_warp(uint256)
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.ethFeed()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.gov()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.oracle()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.rewardDistributor()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.airdrop()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.call_governance(uint256)
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.call_set_attribute(uint256)
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.engine()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.idAttr()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.stb()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.usdc()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.call_airdrop_claim(uint256)
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.didRegistry()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.lm()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.positionManager()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.treasury()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.usdcFeed()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.vc()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.call_redeem(uint256)
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.call_reward_claim(uint256)
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.staking()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.vault()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.stbFeed()
+⇾ [NOT STARTED] Assertion Test: MedusaInvariants.timelock()
+⇾ fuzz: elapsed:       3s, calls:      22858 (  7618/sec), seq/s:     49, branches:   3290, corpus:    65, failures: 0/149, gas/s:    993506822
+⇾ fuzz: elapsed:       6s, calls:      46352 (  7829/sec), seq/s:     51, branches:   3316, corpus:    71, failures: 0/303, gas/s:   1026330508
+⇾ fuzz: elapsed:       9s, calls:      70062 (  7902/sec), seq/s:     52, branches:   3316, corpus:    71, failures: 0/462, gas/s:   1029296015
+⇾ fuzz: elapsed:      12s, calls:      91928 (  7288/sec), seq/s:     48, branches:   3320, corpus:    72, failures: 0/608, gas/s:    948923966
+⇾ fuzz: elapsed:      15s, calls:     113059 (  7041/sec), seq/s:     46, branches:   3320, corpus:    72, failures: 0/749, gas/s:    917412854
+⇾ fuzz: elapsed:      18s, calls:     138053 (  8329/sec), seq/s:     55, branches:   3320, corpus:    72, failures: 0/917, gas/s:   1076074394
+⇾ fuzz: elapsed:      21s, calls:     163215 (  8387/sec), seq/s:     55, branches:   3320, corpus:    72, failures: 0/1085, gas/s:   1091253365
+⇾ fuzz: elapsed:      24s, calls:     188344 (  8373/sec), seq/s:     55, branches:   3320, corpus:    72, failures: 0/1251, gas/s:   1085145053
+⇾ fuzz: elapsed:      27s, calls:     213677 (  8443/sec), seq/s:     56, branches:   3320, corpus:    72, failures: 0/1422, gas/s:   1094252172
+⇾ fuzz: elapsed:      30s, calls:     238856 (  8392/sec), seq/s:     55, branches:   3320, corpus:    72, failures: 0/1588, gas/s:   1081778828
+⇾ fuzz: elapsed:      33s, calls:     263954 (  8365/sec), seq/s:     55, branches:   3320, corpus:    72, failures: 0/1754, gas/s:   1091313976
+⇾ fuzz: elapsed:      36s, calls:     289012 (  8351/sec), seq/s:     55, branches:   3320, corpus:    72, failures: 0/1922, gas/s:   1092422565
+⇾ fuzz: elapsed:      39s, calls:     313925 (  8302/sec), seq/s:     55, branches:   3320, corpus:    72, failures: 0/2089, gas/s:   1072424609
+⇾ fuzz: elapsed:      42s, calls:     339196 (  8421/sec), seq/s:     55, branches:   3320, corpus:    72, failures: 0/2255, gas/s:   1090611919
+⇾ fuzz: elapsed:      45s, calls:     364120 (  8307/sec), seq/s:     55, branches:   3320, corpus:    72, failures: 0/2423, gas/s:   1084088844
+⇾ fuzz: elapsed:      48s, calls:     388902 (  8259/sec), seq/s:     55, branches:   3320, corpus:    72, failures: 0/2589, gas/s:   1070876604
+⇾ fuzz: elapsed:      51s, calls:     413820 (  8304/sec), seq/s:     54, branches:   3320, corpus:    72, failures: 0/2754, gas/s:   1074849685
+⇾ fuzz: elapsed:      54s, calls:     438991 (  8389/sec), seq/s:     56, branches:   3320, corpus:    72, failures: 0/2923, gas/s:   1086135850
+⇾ fuzz: elapsed:      57s, calls:     464062 (  8356/sec), seq/s:     55, branches:   3320, corpus:    72, failures: 0/3089, gas/s:   1077880803
+⇾ fuzz: elapsed:    1m00s, calls:     489213 (  8382/sec), seq/s:     55, branches:   3320, corpus:    72, failures: 0/3255, gas/s:   1082554269
+⇾ fuzz: elapsed:    1m03s, calls:     514010 (  8265/sec), seq/s:     55, branches:   3320, corpus:    72, failures: 0/3423, gas/s:   1071952187
+⇾ fuzz: elapsed:    1m06s, calls:     538885 (  8290/sec), seq/s:     54, branches:   3320, corpus:    72, failures: 0/3587, gas/s:   1078764809
+⇾ fuzz: elapsed:    1m09s, calls:     563446 (  8186/sec), seq/s:     54, branches:   3320, corpus:    72, failures: 0/3751, gas/s:   1058195508
+⇾ fuzz: elapsed:    1m12s, calls:     587703 (  8085/sec), seq/s:     53, branches:   3320, corpus:    72, failures: 0/3912, gas/s:   1048396932
+⇾ fuzz: elapsed:    1m15s, calls:     612135 (  8141/sec), seq/s:     54, branches:   3320, corpus:    72, failures: 0/4075, gas/s:   1067021149
+⇾ fuzz: elapsed:    1m18s, calls:     635863 (  7908/sec), seq/s:     52, branches:   3320, corpus:    72, failures: 0/4234, gas/s:   1029919603
+⇾ fuzz: elapsed:    1m21s, calls:     659639 (  7925/sec), seq/s:     52, branches:   3320, corpus:    72, failures: 0/4391, gas/s:   1034782862
+⇾ fuzz: elapsed:    1m24s, calls:     683705 (  8021/sec), seq/s:     53, branches:   3320, corpus:    72, failures: 0/4552, gas/s:   1051185637
+⇾ fuzz: elapsed:    1m27s, calls:     707998 (  8094/sec), seq/s:     54, branches:   3320, corpus:    72, failures: 0/4715, gas/s:   1048530806
+⇾ fuzz: elapsed:    1m30s, calls:     731101 (  7700/sec), seq/s:     51, branches:   3320, corpus:    72, failures: 0/4870, gas/s:    995577397
+⇾ fuzz: elapsed:    1m33s, calls:     753439 (  7445/sec), seq/s:     49, branches:   3320, corpus:    72, failures: 0/5018, gas/s:    964398895
+⇾ fuzz: elapsed:    1m36s, calls:     774321 (  6958/sec), seq/s:     46, branches:   3320, corpus:    72, failures: 0/5159, gas/s:    902197763
+⇾ fuzz: elapsed:    1m39s, calls:     798063 (  7912/sec), seq/s:     52, branches:   3320, corpus:    72, failures: 0/5316, gas/s:   1029336574
+⇾ fuzz: elapsed:    1m42s, calls:     822321 (  8085/sec), seq/s:     53, branches:   3320, corpus:    72, failures: 0/5476, gas/s:   1043149332
+⇾ fuzz: elapsed:    1m45s, calls:     845581 (  7753/sec), seq/s:     52, branches:   3320, corpus:    72, failures: 0/5633, gas/s:   1004743671
+⇾ fuzz: elapsed:    1m48s, calls:     868106 (  7507/sec), seq/s:     49, branches:   3320, corpus:    72, failures: 0/5782, gas/s:    980998513
+⇾ fuzz: elapsed:    1m51s, calls:     890970 (  7619/sec), seq/s:     51, branches:   3320, corpus:    72, failures: 0/5936, gas/s:    985438482
+⇾ fuzz: elapsed:    1m54s, calls:     914115 (  7711/sec), seq/s:     51, branches:   3320, corpus:    72, failures: 0/6091, gas/s:    997503944
+⇾ fuzz: elapsed:    1m57s, calls:     938416 (  8099/sec), seq/s:     53, branches:   3320, corpus:    72, failures: 0/6251, gas/s:   1049706901
+⇾ fuzz: elapsed:    2m00s, calls:     962287 (  7956/sec), seq/s:     52, branches:   3320, corpus:    72, failures: 0/6410, gas/s:   1038223673
+⇾ fuzz: elapsed:    2m03s, calls:     986010 (  7907/sec), seq/s:     52, branches:   3320, corpus:    72, failures: 0/6567, gas/s:   1037675368
+⇾ fuzz: elapsed:    2m06s, calls:    1008994 (  7659/sec), seq/s:     52, branches:   3320, corpus:    72, failures: 0/6724, gas/s:    986422628
+⇾ fuzz: elapsed:    2m09s, calls:    1032800 (  7934/sec), seq/s:     52, branches:   3320, corpus:    72, failures: 0/6881, gas/s:   1035971075
+⇾ fuzz: elapsed:    2m12s, calls:    1056555 (  7917/sec), seq/s:     52, branches:   3320, corpus:    72, failures: 0/7039, gas/s:   1028971287
+⇾ fuzz: elapsed:    2m15s, calls:    1080118 (  7852/sec), seq/s:     52, branches:   3320, corpus:    72, failures: 0/7196, gas/s:   1019789914
+⇾ fuzz: elapsed:    2m18s, calls:    1104331 (  8066/sec), seq/s:     53, branches:   3320, corpus:    72, failures: 0/7357, gas/s:   1049694353
+⇾ fuzz: elapsed:    2m21s, calls:    1128717 (  8124/sec), seq/s:     53, branches:   3320, corpus:    72, failures: 0/7519, gas/s:   1063011769
+⇾ fuzz: elapsed:    2m24s, calls:    1152576 (  7952/sec), seq/s:     52, branches:   3320, corpus:    72, failures: 0/7678, gas/s:   1036992441
+⇾ fuzz: elapsed:    2m27s, calls:    1176549 (  7990/sec), seq/s:     52, branches:   3320, corpus:    72, failures: 0/7837, gas/s:   1033468881
+⇾ fuzz: elapsed:    2m30s, calls:    1200954 (  8134/sec), seq/s:     55, branches:   3320, corpus:    72, failures: 0/8004, gas/s:   1062638667
+⇾ fuzz: elapsed:    2m33s, calls:    1224912 (  7985/sec), seq/s:     51, branches:   3320, corpus:    72, failures: 0/8160, gas/s:   1033641342
+⇾ fuzz: elapsed:    2m36s, calls:    1249075 (  8053/sec), seq/s:     54, branches:   3320, corpus:    72, failures: 0/8324, gas/s:   1043344308
+⇾ fuzz: elapsed:    2m39s, calls:    1272835 (  7919/sec), seq/s:     52, branches:   3320, corpus:    72, failures: 0/8481, gas/s:   1033045530
+⇾ fuzz: elapsed:    2m42s, calls:    1295665 (  7609/sec), seq/s:     50, branches:   3320, corpus:    72, failures: 0/8633, gas/s:    992223791
+⇾ fuzz: elapsed:    2m45s, calls:    1318616 (  7649/sec), seq/s:     50, branches:   3320, corpus:    72, failures: 0/8785, gas/s:    999820418
+⇾ fuzz: elapsed:    2m48s, calls:    1342483 (  7954/sec), seq/s:     53, branches:   3320, corpus:    72, failures: 0/8945, gas/s:   1025164032
+⇾ fuzz: elapsed:    2m51s, calls:    1365912 (  7809/sec), seq/s:     51, branches:   3320, corpus:    72, failures: 0/9101, gas/s:   1015523039
+⇾ fuzz: elapsed:    2m54s, calls:    1389328 (  7804/sec), seq/s:     51, branches:   3320, corpus:    72, failures: 0/9256, gas/s:   1016119215
+⇾ fuzz: elapsed:    2m57s, calls:    1413869 (  8179/sec), seq/s:     54, branches:   3320, corpus:    72, failures: 0/9421, gas/s:   1065190345
+⇾ fuzz: elapsed:    3m00s, calls:    1438512 (  8212/sec), seq/s:     54, branches:   3320, corpus:    72, failures: 0/9586, gas/s:   1072970112
+⇾ fuzz: elapsed:    3m03s, calls:    1463713 (  8398/sec), seq/s:     55, branches:   3320, corpus:    72, failures: 0/9753, gas/s:   1085139794
+⇾ fuzz: elapsed:    3m06s, calls:    1489911 (  8732/sec), seq/s:     58, branches:   3320, corpus:    72, failures: 0/9929, gas/s:   1142947794
+⇾ fuzz: elapsed:    3m09s, calls:    1516658 (  8912/sec), seq/s:     59, branches:   3320, corpus:    72, failures: 0/10108, gas/s:   1160900818
+⇾ fuzz: elapsed:    3m12s, calls:    1543540 (  8954/sec), seq/s:     59, branches:   3320, corpus:    72, failures: 0/10286, gas/s:   1162261007
+⇾ fuzz: elapsed:    3m15s, calls:    1570732 (  9060/sec), seq/s:     59, branches:   3320, corpus:    72, failures: 0/10465, gas/s:   1175797285
+⇾ fuzz: elapsed:    3m18s, calls:    1597307 (  8856/sec), seq/s:     59, branches:   3320, corpus:    72, failures: 0/10643, gas/s:   1161799213
+⇾ fuzz: elapsed:    3m21s, calls:    1624226 (  8972/sec), seq/s:     59, branches:   3320, corpus:    72, failures: 0/10823, gas/s:   1162376368
+⇾ fuzz: elapsed:    3m24s, calls:    1651551 (  9108/sec), seq/s:     60, branches:   3320, corpus:    72, failures: 0/11004, gas/s:   1178895886
+⇾ fuzz: elapsed:    3m27s, calls:    1678720 (  9054/sec), seq/s:     60, branches:   3320, corpus:    72, failures: 0/11187, gas/s:   1178600979
+⇾ fuzz: elapsed:    3m30s, calls:    1705784 (  9019/sec), seq/s:     60, branches:   3320, corpus:    72, failures: 0/11368, gas/s:   1175592846
+⇾ fuzz: elapsed:    3m33s, calls:    1732874 (  9027/sec), seq/s:     59, branches:   3320, corpus:    72, failures: 0/11548, gas/s:   1176643248
+⇾ fuzz: elapsed:    3m36s, calls:    1759929 (  9017/sec), seq/s:     59, branches:   3320, corpus:    72, failures: 0/11728, gas/s:   1164323259
+⇾ fuzz: elapsed:    3m39s, calls:    1786890 (  8977/sec), seq/s:     59, branches:   3320, corpus:    72, failures: 0/11907, gas/s:   1174407832
+⇾ fuzz: elapsed:    3m42s, calls:    1814044 (  9048/sec), seq/s:     60, branches:   3320, corpus:    72, failures: 0/12089, gas/s:   1171798872
+⇾ fuzz: elapsed:    3m45s, calls:    1841035 (  8993/sec), seq/s:     59, branches:   3320, corpus:    72, failures: 0/12268, gas/s:   1171045334
+⇾ fuzz: elapsed:    3m48s, calls:    1868317 (  9090/sec), seq/s:     60, branches:   3320, corpus:    72, failures: 0/12451, gas/s:   1172095958
+⇾ fuzz: elapsed:    3m51s, calls:    1895629 (  9103/sec), seq/s:     60, branches:   3320, corpus:    72, failures: 0/12633, gas/s:   1184682400
+⇾ fuzz: elapsed:    3m54s, calls:    1922793 (  9052/sec), seq/s:     59, branches:   3320, corpus:    72, failures: 0/12813, gas/s:   1177113786
+⇾ fuzz: elapsed:    3m57s, calls:    1950253 (  9152/sec), seq/s:     61, branches:   3320, corpus:    72, failures: 0/12997, gas/s:   1181830522
+⇾ fuzz: elapsed:    4m00s, calls:    1977944 (  9227/sec), seq/s:     60, branches:   3320, corpus:    72, failures: 0/13180, gas/s:   1193867526
+⇾ fuzz: elapsed:    4m03s, calls:    2004592 (  8882/sec), seq/s:     59, branches:   3320, corpus:    72, failures: 0/13359, gas/s:   1151512728
+⇾ fuzz: elapsed:    4m06s, calls:    2031905 (  9104/sec), seq/s:     60, branches:   3320, corpus:    72, failures: 0/13541, gas/s:   1180244915
+⇾ fuzz: elapsed:    4m09s, calls:    2058515 (  8869/sec), seq/s:     58, branches:   3320, corpus:    72, failures: 0/13718, gas/s:   1144872261
+⇾ fuzz: elapsed:    4m12s, calls:    2085361 (  8948/sec), seq/s:     59, branches:   3320, corpus:    72, failures: 0/13897, gas/s:   1150902992
+⇾ fuzz: elapsed:    4m15s, calls:    2112593 (  9074/sec), seq/s:     60, branches:   3320, corpus:    72, failures: 0/14080, gas/s:   1175019592
+⇾ fuzz: elapsed:    4m18s, calls:    2139496 (  8965/sec), seq/s:     59, branches:   3320, corpus:    72, failures: 0/14259, gas/s:   1164828201
+⇾ fuzz: elapsed:    4m21s, calls:    2166482 (  8995/sec), seq/s:     59, branches:   3320, corpus:    72, failures: 0/14437, gas/s:   1165304794
+⇾ fuzz: elapsed:    4m24s, calls:    2193806 (  9105/sec), seq/s:     60, branches:   3320, corpus:    72, failures: 0/14620, gas/s:   1182411356
+⇾ fuzz: elapsed:    4m27s, calls:    2220913 (  9033/sec), seq/s:     60, branches:   3320, corpus:    72, failures: 0/14801, gas/s:   1176979008
+⇾ fuzz: elapsed:    4m30s, calls:    2248184 (  9083/sec), seq/s:     59, branches:   3320, corpus:    72, failures: 0/14981, gas/s:   1175742690
+⇾ fuzz: elapsed:    4m33s, calls:    2275490 (  9098/sec), seq/s:     61, branches:   3320, corpus:    72, failures: 0/15166, gas/s:   1176908721
+⇾ fuzz: elapsed:    4m36s, calls:    2302621 (  9043/sec), seq/s:     60, branches:   3320, corpus:    72, failures: 0/15347, gas/s:   1177326663
+⇾ fuzz: elapsed:    4m39s, calls:    2329575 (  8984/sec), seq/s:     60, branches:   3320, corpus:    72, failures: 0/15528, gas/s:   1173072118
+⇾ fuzz: elapsed:    4m42s, calls:    2356908 (  9110/sec), seq/s:     60, branches:   3320, corpus:    72, failures: 0/15709, gas/s:   1185504065
+⇾ fuzz: elapsed:    4m45s, calls:    2383946 (  9012/sec), seq/s:     59, branches:   3320, corpus:    72, failures: 0/15888, gas/s:   1167863948
+⇾ fuzz: elapsed:    4m48s, calls:    2411343 (  9131/sec), seq/s:     60, branches:   3320, corpus:    72, failures: 0/16069, gas/s:   1185745673
+⇾ fuzz: elapsed:    4m51s, calls:    2438511 (  9054/sec), seq/s:     60, branches:   3320, corpus:    72, failures: 0/16252, gas/s:   1173380444
+⇾ fuzz: elapsed:    4m54s, calls:    2465389 (  8957/sec), seq/s:     59, branches:   3320, corpus:    72, failures: 0/16431, gas/s:   1163148249
+⇾ fuzz: elapsed:    4m57s, calls:    2492764 (  9124/sec), seq/s:     60, branches:   3320, corpus:    72, failures: 0/16613, gas/s:   1185366130
+⇾ Fuzzer stopped, test results follow below ...
+⇾ [PASSED] Assertion Test: MedusaInvariants.airdrop()
+⇾ [PASSED] Assertion Test: MedusaInvariants.call_airdrop_claim(uint256)
+⇾ [PASSED] Assertion Test: MedusaInvariants.call_did_register(uint256)
+⇾ [PASSED] Assertion Test: MedusaInvariants.call_did_transfer(uint256)
+⇾ [PASSED] Assertion Test: MedusaInvariants.call_governance(uint256)
+⇾ [PASSED] Assertion Test: MedusaInvariants.call_liquidate(uint256)
+⇾ [PASSED] Assertion Test: MedusaInvariants.call_lm_stake(uint256)
+⇾ [PASSED] Assertion Test: MedusaInvariants.call_mint(uint256)
+⇾ [PASSED] Assertion Test: MedusaInvariants.call_redeem(uint256)
+⇾ [PASSED] Assertion Test: MedusaInvariants.call_reward_claim(uint256)
+⇾ [PASSED] Assertion Test: MedusaInvariants.call_set_attribute(uint256)
+⇾ [PASSED] Assertion Test: MedusaInvariants.call_stake_claim(uint256)
+⇾ [PASSED] Assertion Test: MedusaInvariants.call_warp(uint256)
+⇾ [PASSED] Assertion Test: MedusaInvariants.didRegistry()
+⇾ [PASSED] Assertion Test: MedusaInvariants.engine()
+⇾ [PASSED] Assertion Test: MedusaInvariants.ethFeed()
+⇾ [PASSED] Assertion Test: MedusaInvariants.gov()
+⇾ [PASSED] Assertion Test: MedusaInvariants.governor()
+⇾ [PASSED] Assertion Test: MedusaInvariants.idAttr()
+⇾ [PASSED] Assertion Test: MedusaInvariants.lm()
+⇾ [PASSED] Assertion Test: MedusaInvariants.oracle()
+⇾ [PASSED] Assertion Test: MedusaInvariants.positionManager()
+⇾ [PASSED] Assertion Test: MedusaInvariants.rewardDistributor()
+⇾ [PASSED] Assertion Test: MedusaInvariants.staking()
+⇾ [PASSED] Assertion Test: MedusaInvariants.stb()
+⇾ [PASSED] Assertion Test: MedusaInvariants.stbFeed()
+⇾ [PASSED] Assertion Test: MedusaInvariants.timelock()
+⇾ [PASSED] Assertion Test: MedusaInvariants.treasury()
+⇾ [PASSED] Assertion Test: MedusaInvariants.usdc()
+⇾ [PASSED] Assertion Test: MedusaInvariants.usdcFeed()
+⇾ [PASSED] Assertion Test: MedusaInvariants.vault()
+⇾ [PASSED] Assertion Test: MedusaInvariants.vc()
+⇾ [PASSED] Property Test: MedusaInvariants.property_airdrop_accounting()
+⇾ [PASSED] Property Test: MedusaInvariants.property_did_accounting()
+⇾ [PASSED] Property Test: MedusaInvariants.property_solvency()
+⇾ [PASSED] Property Test: MedusaInvariants.property_staking_accounting()
+⇾ [PASSED] Property Test: MedusaInvariants.property_vault_backed()
+⇾ Test summary: 37 test(s) passed, 0 test(s) failed
+⇾ html report(s) saved to: crytic-export/coverage/coverage_report.html
+⇾ lcov report(s) saved to: crytic-export/coverage/lcov.info

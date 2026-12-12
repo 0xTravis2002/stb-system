@@ -393,3 +393,23 @@ pnpm test              # frontend unit tests (Vitest + React Testing Library)
 npx hardhat test       # contract tests (Hardhat)
 pnpm check             # TypeScript type check
 ```
+
+## 13. Security audit
+
+The contracts went through three layers of review, forming a "find → fix → re-test" loop:
+
+| Method | Result |
+|--------|--------|
+| Manual code review | Found 2 high + 1 medium economic-logic bugs |
+| Slither static analysis | 61 contracts / 102 detectors / 357 results, all INFO (no HIGH/MEDIUM) |
+| Medusa invariant fuzzing | Covers every business contract; 37 tests (incl. 5 invariants) all pass |
+
+**High/medium issues fixed**:
+
+- **H-1 mint-fee debt mismatch**: the 0.3% mint fee was recorded as full debt, making full redemption impossible. Fixed.
+- **H-2 collateral reuse (insolvency)**: `mintSTB` reused existing collateral without counting existing debt, letting two mints drive the ratio to 75%. Caught by Medusa's `property_solvency` invariant. Fixed.
+- **M-1 DID multipliers only initialized to level 4**: levels 5–10 earned zero. Fixed.
+
+**Medusa re-test**: after the fixes, a harness covering every contract (core/governance/DID/rewards/staking) ran ~2.5M calls in 5 minutes — **37/37 passed, `property_solvency` re-test PASS**.
+
+See [`AUDIT_REPORT.md`](./AUDIT_REPORT.md) for details.

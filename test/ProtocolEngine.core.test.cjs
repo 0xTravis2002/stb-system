@@ -117,6 +117,54 @@ describe("ProtocolEngine Core — Mint, Redeem, Quota", function () {
       ).to.be.revertedWith("ProtocolEngine: insufficient collateral");
     });
 
+    it("Should require additional collateral when minting against existing debt", async function () {
+      const stbAmount = ethers.parseEther("1000");
+
+      // First mint: 1000 STB backed by 1500 USDC
+      await protocolEngine.connect(user1).mintSTB(
+        await mockUSDC.getAddress(),
+        ethers.parseUnits("1500", 6),
+        stbAmount
+      );
+
+      const vaultBefore = await vault.getUserCollateralBalance(
+        user1.address,
+        await mockUSDC.getAddress()
+      );
+
+      // Reusing the existing collateral without depositing anything new must revert
+      // (previously this minted unbacked STB and broke protocol solvency)
+      await expect(
+        protocolEngine.connect(user1).mintSTB(
+          await mockUSDC.getAddress(),
+          0,
+          stbAmount
+        )
+      ).to.be.revertedWith("ProtocolEngine: insufficient collateral");
+
+      // A second mint of equal size must actually pull the missing collateral so the
+      // total position stays >= 150%
+      const existingDebt = await protocolEngine.userDebt(user1.address);
+      const [totalRequired] = await protocolEngine.calculateMintAmountsForUser(
+        user1.address,
+        await mockUSDC.getAddress(),
+        existingDebt + stbAmount
+      );
+      const shortfall = totalRequired - vaultBefore;
+
+      await protocolEngine.connect(user1).mintSTB(
+        await mockUSDC.getAddress(),
+        shortfall,
+        stbAmount
+      );
+
+      const vaultAfter = await vault.getUserCollateralBalance(
+        user1.address,
+        await mockUSDC.getAddress()
+      );
+      expect(vaultAfter).to.equal(totalRequired);
+    });
+
     it("Should reject mint when paused", async function () {
       await protocolEngine.setPaused(true);
       await expect(
